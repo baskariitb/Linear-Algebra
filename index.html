@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<!-- These three lines correctly disable browser caching -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table of Contents — Linear Algebra</title>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+<style>
+:root {
+  --primary: #048d9e;
+  --background: #fdfcfb;
+  --card-bg: #ffffff;
+  --text: #222;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, #f9f4ef 0%, #ffffff 100%);
+  color: var(--text);
+  margin: 0;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  padding: 16px 30px;
+  background-color: color-mix(in srgb, var(--primary) 22%, white);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1s ease;
+}
+
+header h1 {
+  font-size: 2.2em;
+  color: color-mix(in srgb, var(--primary) 75%, black);
+  margin: 0 0 8px;
+  letter-spacing: 0.5px;
+}
+
+header p {
+  color: color-mix(in srgb, var(--primary) 55%, black);
+  font-size: 1em;
+  font-weight: 400;
+  margin: 4px 0;
+}
+
+header p.header-author {
+  font-weight: 700;
+}
+
+.full-toc {
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  animation: fadeInUp 0.8s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page layout: the heading spans the full width; below it, an optional left side
+   panel (Instructors / Announcements) sits beside the usual 850px content
+   column. Without a panel the page is the single 850px column, as before. */
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 850px);
+  column-gap: 28px;
+  justify-content: center;
+  align-items: start;
+}
+
+.page-layout.has-sidebar {
+  grid-template-columns: 230px minmax(0, 850px);
+}
+
+.page-layout > header {
+  grid-column: 1 / -1;
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 28px 0;
+}
+
+/* Left side panel: a full-height column running to the end of the page, holding the
+   Instructor(s) and Announcements parts. Its contents stay in view while scrolling.
+   Look: a white notice-board card, icon headings in the accent colour, and each group
+   of announcements as its own callout with a coloured edge. */
+.side-panel {
+  align-self: stretch;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 16px 16px 8px;
+  text-align: left;
+}
+
+.side-panel-inner {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.side-panel .panel-part + .panel-part {
+  margin-top: 18px;
+}
+
+.side-panel .panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1em;
+  color: color-mix(in srgb, var(--primary) 80%, black);
+}
+
+.side-panel .panel-icon {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 16%, white);
+  font-size: 0.85em;
+}
+
+.side-panel .panel-content {
+  font-size: 0.85em;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.side-panel .panel-names p {
+  margin: 0 0 4px 0;
+  padding-left: 4px;
+}
+
+.side-panel .callout {
+  border-left: 4px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, white);
+  border-radius: 0 10px 10px 0;
+  padding: 8px 12px;
+  margin: 0 0 10px 0;
+}
+
+.side-panel .callout b:first-child {
+  color: color-mix(in srgb, var(--primary) 85%, black);
+}
+
+@media (max-width: 1150px) {
+  .page-layout.has-sidebar {
+    display: block;
+  }
+  .page-layout.has-sidebar > header {
+    max-width: 850px;
+    margin: 0 auto 28px auto;
+  }
+  .side-panel {
+    max-width: 850px;
+    margin: 0 auto 24px auto;
+  }
+  .side-panel-inner {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.toc-strip {
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toc-strip h2 {
+  margin: 0;
+  font-size: 1.1em;
+  letter-spacing: 0.5px;
+}
+
+.toc-footer-strip {
+  background-color: var(--primary);
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.toc-controls button,
+.toc-footer-strip button {
+  background-color: #fff;
+  border: none;
+  color: var(--primary);
+  font-size: 0.85em;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.16), 0 2px 4px rgba(0,0,0,0.12);
+}
+
+.toc-controls button:hover,
+.toc-footer-strip button:hover {
+  background-color: #f7f7f7;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2), 0 3px 6px rgba(0,0,0,0.14);
+}
+
+.toc-controls button:active,
+.toc-footer-strip button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.toc-content {
+  padding: 30px 55px;
+  flex: 1;
+}
+
+.toc-chapter {
+  margin-bottom: 14px;
+  border-left: 4px solid transparent;
+  padding: 12px 15px 10px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  background-color: #fff;
+}
+
+.toc-chapter:hover {
+  border-left-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 5%, white);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--primary) 30%, transparent);
+  transform: translateY(-1px);
+}
+
+.toc-chapter a.chapter-link {
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  display: block;
+  font-size: 1.1em;
+  margin-bottom: 6px;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.toc-chapter .chapter-note {
+  display: block;
+  margin: -2px 0 6px 0;
+  font-size: 0.92em;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--primary) 78%, black);
+}
+
+.toc-chapter a.chapter-link::before {
+  content: "📖";
+  margin-right: 6px;
+  transition: transform 0.3s ease;
+}
+
+.toc-chapter:hover a.chapter-link::before {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.toc-chapter a.chapter-link:hover {
+  color: color-mix(in srgb, var(--primary) 70%, black);
+  text-decoration: underline;
+}
+
+.toc-item a {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+  padding: 2px 0;
+  transition: color 0.2s ease;
+}
+
+.toc-item a:hover {
+  color: var(--primary);
+}
+
+.toc-section a {
+  font-weight: 600;
+  margin-left: 20px;
+}
+
+.toc-subsection a {
+  font-weight: 500;
+  margin-left: 40px;
+  color: #444;
+}
+
+.toc-subsubsection a {
+  font-size: 0.9em;
+  margin-left: 60px;
+  color: #666;
+}
+
+.toc-sections {
+  margin-left: 5px;
+  display: none;
+}
+.toc-chapter.expanded .toc-sections {
+  display: block;
+}
+
+.info-card {
+  max-width: 850px;
+  margin: 0 auto 40px auto;
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 30px 50px;
+}
+
+.info-card h3 {
+  color: var(--primary);
+  margin-top: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  padding-bottom: 6px;
+}
+
+.info-card ul {
+  list-style-type: disc;
+  margin-left: 25px;
+  color: #444;
+}
+
+.info-card li {
+  margin: 8px 0;
+}
+
+.info-card ul.references-list {
+  list-style: none;
+  margin-left: 0;
+  counter-reset: ref-counter;
+}
+.info-card ul.references-list li {
+  counter-increment: ref-counter;
+  padding-left: 34px;
+  position: relative;
+}
+.info-card ul.references-list li::before {
+  content: "[" counter(ref-counter) "]";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #f8f8f8;
+  color: #888;
+  font-size: 0.85em;
+  text-align: center;
+  padding: 6px 0;
+  border-top: 1px solid #ddd;
+  z-index: 10;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  footer {
+    font-size: 0.68em;
+    padding: 4px 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-layout has-sidebar">
+
+<header>
+  <h1>Linear Algebra</h1>
+  <p class="header-author">S. Baskar, Department of Mathematics, IIT Bombay.</p>
+  <p>Study Material for MA 110 (Pre-midsem) (Spring 2026-27)</p>
+</header>
+
+<aside class="side-panel"><div class="side-panel-inner">
+<section class="panel-part"><h2 class="panel-title"><span class="panel-icon">&#128100;</span>Instructor(s)</h2><div class="panel-content panel-names"><p>Baskar, S. (<b>D2,D4</b>)</p><p>Anandhavarthanan, U.K. (<b>D3</b>)</p><p>Harsha, H. (<b>D1</b>)</p></div></section>
+<section class="panel-part"><h2 class="panel-title"><span class="panel-icon">&#128226;</span>Announcements</h2><div class="panel-content"><div class="callout"><b>Division: Venue - Slot</b><br>D1: LA202 - 3<br>D2: LA201 - 9<br>D3: LA202 - 2<br>D4: LA201 - 8</div><div class="callout"><b>Quiz-1:</b><br><i>27th or 29th January 2027</i></div><div class="callout"><b>Midsem:</b><br><i>22nd February 2027</i></div></div></section>
+</div></aside>
+
+<div class="page-main">
+
+<div class="full-toc">
+  <div class="toc-strip">
+    <h2>Study Material</h2>
+    <div class="toc-controls">
+      <button id="expand-all" type="button">Expand All</button>
+    </div>
+  </div>
+
+  <div class="toc-content">
+<div class="toc-chapter"><a href="Chapter01.html" class="chapter-link">Chapter 1: Vectors in <span class="math">\(\mathbb{R}^n\)</span></a><span class="chapter-note">(Included in Quiz-1 and Midsem)</span><div class="toc-sections">
+<div class="toc-item "><a href="Chapter01.html#vectorsinRn.ch">Vectors in <span class="math">\(\mathbb{R}^n\)</span></a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.space">1.1 The Space <span class="math">\(\mathbb{R}^n\)</span> (U1)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.geometry">1.1.1 Vectors and Their Geometric
+Representation</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.operations">1.1.2 Addition and Scalar Multiplication</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.dot">1.1.3 Length, Distance and the Dot
+Product</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.span">1.2 Linear Combinations and Linear Span (U2)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.combinations">1.2.1 Linear Combinations</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.span">1.2.2 The Linear Span</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.spanningsets">1.2.3 Spanning Sets</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.independence">1.3 Linear Independence and Dependence (U3)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.defindependence">1.3.1 The Definition</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.redundancy">1.3.2 Dependence Means Redundancy</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.firstprops">1.3.3 First Properties</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.uniqueness">1.3.4 Independence and Uniqueness of
+Coefficients</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.howmany">1.3.5 How Many Vectors Can Be Independent?</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.subspaces">1.4 Vector Subspaces of <span class="math">\(\mathbb{R}^n\)</span> (U4)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.subspacedef">1.4.1 Definition and Examples</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.spansubspace">1.4.2 Spans and Subspaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.intersections">1.4.3 Intersections and Sums</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.classify">1.4.4 The Subspaces of <span class="math">\(\mathbb{R}^2\)</span> and <span class="math">\(\mathbb{R}^3\)</span></a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.basis">1.5 Basis and Dimension (U5)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.basisdef">1.5.1 Basis</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.coordinates">1.5.2 Coordinates</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.invariance">1.5.3 All Bases Have the Same Size</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.containment">1.5.4 Dimension and Containment</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.extendextract">1.5.5 Extending and Extracting a Basis</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.exercises">1.6 Exercises</a></div>
+</div></div>
+<div class="toc-chapter"><a href="Chapter02.html" class="chapter-link">Chapter 2: Systems of Linear Equations</a><span class="chapter-note">(Included in Quiz-1 and Midsem)</span><div class="toc-sections">
+<div class="toc-item "><a href="Chapter02.html#systemlinearequations.ch">Systems of Linear Equations</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.system">2.1 Systems of Linear Equations (U6)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.lineareqn">2.1.1 Linear Equations and Their
+Solutions</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.geometry">2.1.2 Geometric
+Interpretation</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.consistency">2.1.3 Consistency of a Linear
+System</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixform">2.1.4 The Matrix Form of a Linear
+System</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.matrices">2.2 Matrices and Matrix
+Operations (U7)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixdefn">2.2.1 Matrices and Special Types of
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixadd">2.2.2 Addition and Scalar
+Multiplication</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixmult">2.2.3 Matrix
+Multiplication</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.axcolumns">2.2.4 The Product <span class="math">\(A\boldsymbol{x}\)</span> as a Linear Combination of the Columns of
+<span class="math">\(A\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.transpose">2.2.5 The Transpose of a
+Matrix</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.echelon">2.3 Row Operations and Echelon
+Forms (U8)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rowoperations">2.3.1 Elementary Row
+Operations</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rowequivalence">2.3.2 Row
+Equivalence</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.ref">2.3.3 Row Echelon Form and
+Pivots</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rref">2.3.4 Reduced Row Echelon
+Form</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.gauss">2.4 Gauss Elimination (U9)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.reduction">2.4.1 Reduction to Row Echelon
+Form</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.backsubstitution">2.4.2 Back
+Substitution</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.gaussjordan">2.4.3 Gauss--Jordan
+Elimination</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.gaussexamples">2.4.4 Worked
+Examples</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.solutionset">2.5 The Solution Set of a Linear
+System (U10)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.freevariables">2.5.1 Pivot Variables and Free
+Variables</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.homogeneous">2.5.2 Homogeneous
+Systems</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.solutionspace">2.5.3 The Solution Space of a Homogeneous
+System</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.nonhomogeneous">2.5.4 The Solution Set of a Non-Homogeneous
+System</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.inverse">2.6 The Inverse of a Matrix (U11)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.invertible">2.6.1 Invertible
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.elementarymatrices">2.6.2 Elementary
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.inversecomputation">2.6.3 Computing the Inverse by Row
+Reduction</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.invertibilitycriteria">2.6.4 Criteria for
+Invertibility</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.fundamentalspaces">2.7 Row Space, Column Space and Null
+Space (U12)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.threespaces">2.7.1 The Three Spaces Associated with a
+Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.colspaceconsistency">2.7.2 Column Space and Consistency of
+<span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rowopspaces">2.7.3 Effect of Row Operations on the Three
+Spaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.basesfromechelon">2.7.4 Bases from the Echelon
+Form</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.rank">2.8 Rank and Nullity (U13)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rankdefn">2.8.1 Rank of a Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rowcolrank">2.8.2 Row Rank Equals Column
+Rank</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.nullity">2.8.3 Nullity and the Rank--Nullity Relation for
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rankconsistency">2.8.4 Rank and Consistency of
+<span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span></a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.determinant">2.9 Determinants (U14)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.smalldeterminants">2.9.1 Determinants of Order Two and
+Three</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.cofactor">2.9.2 Minors, Cofactors and Cofactor
+Expansion</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.triangulardet">2.9.3 Determinant of a Triangular
+Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.detbyrowreduction">2.9.4 Evaluation of a Determinant by Row
+Reduction</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.detproperties">2.10 Properties of
+Determinants (U15)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.detbasicproperties">2.10.1 Basic
+Properties</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.detproduct">2.10.2 The Product Rule and the Determinant of the
+Inverse</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.detinvertibility">2.10.3 Determinant and
+Invertibility</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rankminors">2.10.4 Rank in Terms of
+Minors</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.cramer">2.10.5 The Adjugate and Cramer's
+Rule</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.exercises">2.11 Exercises</a></div>
+</div></div>
+<div class="toc-chapter"><a href="Chapter03.html" class="chapter-link">Chapter 3: Abstract Vector Spaces</a><span class="chapter-note">(Included in Quiz-1 (up to Subsection 3.3) and Midsem)</span><div class="toc-sections">
+<div class="toc-item "><a href="Chapter03.html#abstractvectorspaces.ch">Abstract Vector Spaces</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.vectorspaces">3.1 Real Vector Spaces (U16)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.axioms">3.1.1 The Axioms of a Vector Space</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.examples">3.1.2 Examples of Vector Spaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.consequences">3.1.3 Consequences of the Axioms</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.subspaces">3.2 Subspaces (U17)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.subspacetest">3.2.1 Definition and the Subspace Test</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.subspaceexamples">3.2.2 Subspaces of Matrix, Polynomial and Function Spaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.intersections">3.2.3 Intersections and Sums</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.basis">3.3 Span, Independence, Basis and Dimension (U18)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.spanindep">3.3.1 Span and Linear Independence in a Vector Space</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.basisdim">3.3.2 Basis and Dimension</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.coordinates">3.3.3 Coordinates Relative to an Ordered Basis</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.lintrans">3.4 Linear Transformations (U19)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.lintransdef">3.4.1 Definition and Examples</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.kernelrange">3.4.2 Kernel and Range</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.isomorphism">3.4.3 Isomorphisms</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.matrix">3.5 The Matrix of a Linear Transformation (U20)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.standardmatrix">3.5.1 Linear Transformations from <span class="math">\(\mathbb{R}^n\)</span> to <span class="math">\(\mathbb{R}^m\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.matrixbases">3.5.2 The Matrix Relative to Ordered Bases</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.ranknullity">3.6 The Rank--Nullity Theorem (U21)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.rntheorem">3.6.1 Statement and Proof</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.rnconsequences">3.6.2 Consequences</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.changebasis">3.7 Change of Basis and Similarity (U22)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.transition">3.7.1 Transition Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.operatorchange">3.7.2 The Matrix of a Linear Operator under Change of Basis</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#abstractvectorspaces.subsec.similarity">3.7.3 Similar Matrices</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#abstractvectorspaces.sec.exercises">3.8 Exercises</a></div>
+</div></div>
+<div class="toc-chapter"><a href="Chapter04.html" class="chapter-link">Chapter 4: Inner Product Spaces</a><span class="chapter-note">(Included in Midsem)</span><div class="toc-sections">
+<div class="toc-item "><a href="Chapter04.html#innerproductspace.ch">Inner Product Spaces</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.innerproducts">4.1 Inner Products (U23)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.axioms">4.1.1 The Axioms of an Inner Product</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.examples">4.1.2 Examples of Inner Products</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.norm">4.1.3 Norm and Distance</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.orthogonality">4.2 Angle and Orthogonality (U24)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.cauchyschwarz">4.2.1 The Cauchy--Schwarz Inequality</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.angle">4.2.2 The Triangle Inequality and the Angle between Two Vectors</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.pythagoras">4.2.3 Orthogonality and the Theorem of Pythagoras</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.complements">4.2.4 Orthogonal Complements</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.orthonormal">4.3 Orthogonal and Orthonormal Bases (U25)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.orthonormalsets">4.3.1 Orthogonal and Orthonormal Sets</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.coordinates">4.3.2 Coordinates Relative to an Orthonormal Basis</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.orthogonalmatrices">4.3.3 Matrices with Orthonormal Columns</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.gramschmidt">4.4 The Gram--Schmidt Process (U26)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.process">4.4.1 The Gram--Schmidt Process</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.existence">4.4.2 Existence and Extension of Orthonormal Bases</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.qr">4.4.3 The QR Factorisation</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.projections">4.5 Orthogonal Projections (U27)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.projline">4.5.1 Projection onto a Line</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.projtheorem">4.5.2 The Projection Theorem</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.bestapprox">4.5.3 The Best Approximation Theorem</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.leastsquares">4.6 Least Squares Approximation (U28)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.normal">4.6.1 Least Squares Solutions and the Normal Equations</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.unique">4.6.2 Uniqueness of the Least Squares Solution</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#innerproductspace.subsec.linefit">4.6.3 Fitting a Straight Line to Data</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#innerproductspace.sec.exercises">4.7 Exercises</a></div>
+</div></div>
+<div class="toc-chapter"><a href="Chapter05.html" class="chapter-link">Chapter 5: Eigenvalues and Eigenvectors</a><span class="chapter-note">(Included in Midsem)</span><div class="toc-sections">
+<div class="toc-item "><a href="Chapter05.html#eigenvalues.ch">Eigenvalues and Eigenvectors</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.eigen">5.1 Eigenvalues and Eigenvectors (U29)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.motivation">5.1.1 Diagonal Matrices and Powers of a Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.definition">5.1.2 Definition and Geometric Meaning</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.firstexamples">5.1.3 First Examples</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.charpoly">5.2 The Characteristic Polynomial (U30)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.chareq">5.2.1 The Characteristic Equation</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.eigenspaces">5.2.2 Computing Eigenvalues and Eigenspaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.complex">5.2.3 Complex Eigenvalues</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.invariants">5.2.4 Similar Matrices, Trace and Determinant</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.multiplicity">5.3 Algebraic and Geometric Multiplicity (U31)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.amgm">5.3.1 Definitions and Examples</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.gmleam">5.3.2 The Relation between the Two Multiplicities</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.distinct">5.3.3 Eigenvectors for Distinct Eigenvalues</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.diagonalization">5.4 Diagonalization by Similarity (U32)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.diagonalizable">5.4.1 Diagonalizable Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.criterion">5.4.2 A Criterion for Diagonalizability</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.procedure">5.4.3 The Procedure for Diagonalization</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.powers">5.4.4 Powers of a Matrix</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.realspecial">5.5 Symmetric, Skew-Symmetric and Orthogonal Matrices (U33)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.symmetric">5.5.1 Eigenvalues of Symmetric Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.skewsymmetric">5.5.2 Eigenvalues of Skew-Symmetric Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.orthogonal">5.5.3 Eigenvalues of Orthogonal Matrices</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.complexspecial">5.6 Hermitian, Unitary and Normal Matrices (U34)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.complexinner">5.6.1 The Inner Product on <span class="math">\(\mathbb{C}^n\)</span> and the Conjugate Transpose</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.hermitian">5.6.2 Hermitian and Skew-Hermitian Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.unitary">5.6.3 Unitary Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.normal">5.6.4 Normal Matrices</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.spectral">5.7 The Spectral Theorem for Real Symmetric Matrices (U35)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.orthdiag">5.7.1 Orthogonal Diagonalization</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.spectraltheorem">5.7.2 The Spectral Theorem</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.orthprocedure">5.7.3 The Procedure for Orthogonal Diagonalization</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.decomposition">5.7.4 The Spectral Decomposition</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.quadraticforms">5.8 Quadratic Forms (U36)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.quadform">5.8.1 Quadratic Forms and Symmetric Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.principalaxes">5.8.2 The Principal Axes Theorem</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.classification">5.8.3 Classification of Quadratic Forms</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#eigenvalues.subsec.conics">5.8.4 Conic Sections</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#eigenvalues.sec.exercises">5.9 Exercises</a></div>
+</div></div>
+  </div>
+
+  <div class="toc-footer-strip">
+    <button id="collapse-all" type="button">Collapse All</button>
+  </div>
+</div>
+
+<div class="info-card">
+  <h3>References</h3>
+  <ul class="references-list">
+<li><b>H. Anton and A. Kaul</b>. <i>Elementary Linear Algebra</i>. 12th edition, Wiley, 2019.</li>
+<li><b>G. Strang</b>. <i>Introduction to Linear Algebra</i>. 6th edition, Wellesley-Cambridge Press, 2023.</li>
+<li><b>S. Kumaresan</b>. <i>Linear Algebra - A Geometric Approach</i>. Prentice Hall of India, 2000.</li>
+  </ul>
+</div>
+
+<div class="info-card">
+  <h3>General Instructions</h3>
+  <ul>
+<li>Read the chapters carefully, compare them with your class notes, refer to the textbooks mentioned above, and prepare your own fair notes. This will help you gain a deeper understanding of the concepts.</li>
+<li>Quiz coverage is indicated beside each chapter.</li>
+<li>Often REFRESH your browser to see new updates (if any).</li>
+  </ul>
+</div>
+
+</div>
+</div>
+
+<footer>
+  &copy; S. Baskar, Department of Mathematics, IIT Bombay. &mdash; Updated: 15-Nov-2026
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const chapters = document.querySelectorAll(".toc-chapter");
+  const expandAllBtn = document.getElementById("expand-all");
+  const collapseAllBtn = document.getElementById("collapse-all");
+
+  chapters.forEach(chapter => {
+    const link = chapter.querySelector(".chapter-link");
+    if (link) {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        chapter.classList.toggle("expanded");
+      });
+    }
+  });
+
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", () => {
+      chapters.forEach(ch => ch.classList.add("expanded"));
+    });
+  }
+
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener("click", () => {
+      chapters.forEach(ch => ch.classList.remove("expanded"));
+    });
+  }
+});
+</script>
+
+</body>
+</html>
