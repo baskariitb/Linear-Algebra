@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vectors in $\mathbb{R}^n$</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+    </script>
+</head>
+<body>
+    <button id="toc-button">&#9776; Table of Contents</button>
+    <div id="toc-panel">
+        <button id="close-toc">&times;</button>
+        <div class="main-page-bar">
+            <a href="index.html" class="main-page-btn">Main Page</a>
+        </div>
+        <div class="full-toc">
+<div class="toc-chapter current"><a href="Chapter01.html" class="chapter-link">CH 1: Vectors in <span class="math">\(\mathbb{R}^n\)</span></a><div class="toc-sections expanded">
+<div class="toc-item "><a href="Chapter01.html#vectorsinRn.ch">Vectors in <span class="math">\(\mathbb{R}^n\)</span></a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.space">1.1 The Space <span class="math">\(\mathbb{R}^n\)</span> (U1)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.geometry">1.1.1 Vectors and Their Geometric
+Representation</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.operations">1.1.2 Addition and Scalar
+Multiplication</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.dot">1.1.3 Length, Distance and the Dot
+Product</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.span">1.2 Linear Combinations and Linear Span (U2)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.combinations">1.2.1 Linear Combinations</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.span">1.2.2 The Linear Span</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.independence">1.3 Linear Independence and Dependence (U3)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.defindependence">1.3.1 Definition and Basic Results</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.uniqueness">1.3.2 Independence and Uniqueness of
+Coefficients</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.subspaces">1.4 Vector Subspaces of <span class="math">\(\mathbb{R}^n\)</span> (U4)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.subspacedef">1.4.1 Definition and Examples</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter01.html#vectorsinRn.subsec.spansubspace">1.4.2 Spans and Subspaces</a></div>
+<div class="toc-item toc-section"><a href="Chapter01.html#vectorsinRn.sec.exercises">1.5 Exercises</a></div>
+</div></div>
+<div class="toc-chapter "><a href="Chapter02.html" class="chapter-link">CH 2: Systems of Linear Equations</a><div class="toc-sections ">
+<div class="toc-item "><a href="Chapter02.html#systemlinearequations.ch">Systems of Linear Equations</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.system">2.1 Systems of Linear Equations (U5)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.lineareqn">2.1.1 Linear Equations and Their
+Solutions</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.geometry">2.1.2 Geometric
+Interpretation</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.consistency">2.1.3 Consistency of a Linear
+System</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixform">2.1.4 The Matrix Form of a Linear
+System</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.matrices">2.2 Matrices and Matrix
+Operations (U6)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixdefn">2.2.1 Matrices and Special Types of
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixadd">2.2.2 Addition and Scalar
+Multiplication</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.matrixmult">2.2.3 Matrix
+Multiplication</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.axcolumns">2.2.4 The Product <span class="math">\(A\boldsymbol{x}\)</span> as a Linear Combination of the Columns of
+<span class="math">\(A\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.transpose">2.2.5 The Transpose of a
+Matrix</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.echelon">2.3 Row Operations and Echelon
+Forms (U7)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rowoperations">2.3.1 Elementary Row
+Operations</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rowequivalence">2.3.2 Row
+Equivalence</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.ref">2.3.3 Row Echelon Form and
+Pivots</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.rref">2.3.4 Reduced Row Echelon
+Form</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.gauss">2.4 Gauss Elimination (U8)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.reduction">2.4.1 Reduction to Row Echelon
+Form</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.backsubstitution">2.4.2 Back
+Substitution</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.gaussjordan">2.4.3 Gauss--Jordan
+Elimination</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.gaussexamples">2.4.4 Worked
+Examples</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.solutionset">2.5 The Solution Set of a Linear
+System (U9)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.freevariables">2.5.1 Pivot Variables and Free
+Variables</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.homogeneous">2.5.2 Homogeneous
+Systems</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.nonhomogeneous">2.5.3 The Solution Set of a Non-Homogeneous
+System</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.inverse">2.6 The Inverse of a Matrix (U10)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.invertible">2.6.1 Invertible
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.elementarymatrices">2.6.2 Elementary
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.inversecomputation">2.6.3 Computing the Inverse by Row
+Reduction</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.invertibilitycriteria">2.6.4 Criteria for
+Invertibility</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.exercises">2.7 Exercises</a></div>
+</div></div>
+<div class="toc-chapter "><a href="Chapter03.html" class="chapter-link">CH 3: Basis and Dimension</a><div class="toc-sections ">
+<div class="toc-item "><a href="Chapter03.html#basisdimension.ch">Basis and Dimension</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#vectorsinRn.sec.basis">3.1 Independence, Basis and Dimension (U11)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#vectorsinRn.subsec.classify">3.1.1 The Subspaces of <span class="math">\(\mathbb{R}^2\)</span> and <span class="math">\(\mathbb{R}^3\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#vectorsinRn.subsec.basisdef">3.1.2 Basis</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#vectorsinRn.subsec.coordinates">3.1.3 Coordinates</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#vectorsinRn.subsec.invariance">3.1.4 All Bases Have the Same Size</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#vectorsinRn.subsec.containment">3.1.5 Dimension and Containment</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#vectorsinRn.subsec.extendextract">3.1.6 Extending and Extracting a Basis</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#systemlinearequations.sec.fundamentalspaces">3.2 Row Space, Column Space and Null
+Space (U12)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.solutionspace">3.2.1 The Solution Space of a Homogeneous
+System</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.threespaces">3.2.2 The Three Spaces Associated with a
+Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.colspaceconsistency">3.2.3 Column Space and Consistency of
+<span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.rowopspaces">3.2.4 Effect of Row Operations on the Three
+Spaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.basesfromechelon">3.2.5 Bases from the Echelon
+Form</a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#systemlinearequations.sec.rank">3.3 Rank and Nullity (U13)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.rankdefn">3.3.1 Rank of a Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.rowcolrank">3.3.2 Row Rank Equals Column
+Rank</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.nullity">3.3.3 Nullity and the Rank--Nullity Relation for
+Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter03.html#systemlinearequations.subsec.rankconsistency">3.3.4 Rank and Consistency of
+<span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span></a></div>
+<div class="toc-item toc-section"><a href="Chapter03.html#basisdimension.sec.exercises">3.4 Exercises</a></div>
+</div></div>
+<div class="toc-chapter "><a href="Chapter04.html" class="chapter-link">CH 4: Determinants</a><div class="toc-sections ">
+<div class="toc-item "><a href="Chapter04.html#determinants.ch">Determinants</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#systemlinearequations.sec.determinant">4.1 Determinants (U14)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.smalldeterminants">4.1.1 Determinants of Order Two and
+Three</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.cofactor">4.1.2 Minors, Cofactors and Cofactor
+Expansion</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.triangulardet">4.1.3 Determinant of a Triangular
+Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.detbyrowreduction">4.1.4 Evaluation of a Determinant by Row
+Reduction</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#systemlinearequations.sec.detproperties">4.2 Properties of
+Determinants (U15)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.detbasicproperties">4.2.1 Basic
+Properties</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.detproduct">4.2.2 The Product Rule and the Determinant of the
+Inverse</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.detinvertibility">4.2.3 Determinant and
+Invertibility</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.rankminors">4.2.4 Rank in Terms of
+Minors</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter04.html#systemlinearequations.subsec.cramer">4.2.5 The Adjugate and Cramer's
+Rule</a></div>
+<div class="toc-item toc-section"><a href="Chapter04.html#determinants.sec.exercises">4.3 Exercises</a></div>
+</div></div>
+<div class="toc-chapter "><a href="Chapter05.html" class="chapter-link">CH 5: Abstract Vector Spaces</a><div class="toc-sections ">
+<div class="toc-item "><a href="Chapter05.html#abstractvectorspaces.ch">Abstract Vector Spaces</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.vectorspaces">5.1 Real Vector Spaces (U16)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.axioms">5.1.1 The Axioms of a Vector Space</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.examples">5.1.2 Examples of Vector Spaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.consequences">5.1.3 Consequences of the Axioms</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.subspaces">5.2 Subspaces (U17)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.subspacetest">5.2.1 Definition and the Subspace Test</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.subspaceexamples">5.2.2 Subspaces of Matrix, Polynomial and Function Spaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.intersections">5.2.3 Intersections and Sums</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.basis">5.3 Span, Independence, Basis and Dimension (U18)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.spanindep">5.3.1 Span and Linear Independence in a Vector Space</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.basisdim">5.3.2 Basis and Dimension</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.coordinates">5.3.3 Coordinates Relative to an Ordered Basis</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.lintrans">5.4 Linear Transformations (U19)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.lintransdef">5.4.1 Definition and Examples</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.kernelrange">5.4.2 Kernel and Range</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.isomorphism">5.4.3 Isomorphisms</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.matrix">5.5 The Matrix of a Linear Transformation (U20)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.standardmatrix">5.5.1 Linear Transformations from <span class="math">\(\mathbb{R}^n\)</span> to <span class="math">\(\mathbb{R}^m\)</span></a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.matrixbases">5.5.2 The Matrix Relative to Ordered Bases</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.ranknullity">5.6 The Rank--Nullity Theorem (U21)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.rntheorem">5.6.1 Statement and Proof</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.rnconsequences">5.6.2 Consequences</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.changebasis">5.7 Change of Basis and Similarity (U22)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.transition">5.7.1 Transition Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.operatorchange">5.7.2 The Matrix of a Linear Operator under Change of Basis</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter05.html#abstractvectorspaces.subsec.similarity">5.7.3 Similar Matrices</a></div>
+<div class="toc-item toc-section"><a href="Chapter05.html#abstractvectorspaces.sec.exercises">5.8 Exercises</a></div>
+</div></div>
+<div class="toc-chapter "><a href="Chapter06.html" class="chapter-link">CH 6: Inner Product Spaces</a><div class="toc-sections ">
+<div class="toc-item "><a href="Chapter06.html#innerproductspace.ch">Inner Product Spaces</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.innerproducts">6.1 Inner Products (U23)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.axioms">6.1.1 The Axioms of an Inner Product</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.examples">6.1.2 Examples of Inner Products</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.norm">6.1.3 Norm and Distance</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.orthogonality">6.2 Angle and Orthogonality (U24)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.cauchyschwarz">6.2.1 The Cauchy--Schwarz Inequality</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.angle">6.2.2 The Triangle Inequality and the Angle between Two Vectors</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.pythagoras">6.2.3 Orthogonality and the Theorem of Pythagoras</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.complements">6.2.4 Orthogonal Complements</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.orthonormal">6.3 Orthogonal and Orthonormal Bases (U25)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.orthonormalsets">6.3.1 Orthogonal and Orthonormal Sets</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.coordinates">6.3.2 Coordinates Relative to an Orthonormal Basis</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.orthogonalmatrices">6.3.3 Matrices with Orthonormal Columns</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.gramschmidt">6.4 The Gram--Schmidt Process (U26)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.process">6.4.1 The Gram--Schmidt Process</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.existence">6.4.2 Existence and Extension of Orthonormal Bases</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.qr">6.4.3 The QR Factorisation</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.projections">6.5 Orthogonal Projections (U27)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.projline">6.5.1 Projection onto a Line</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.projtheorem">6.5.2 The Projection Theorem</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.bestapprox">6.5.3 The Best Approximation Theorem</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.leastsquares">6.6 Least Squares Approximation (U28)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.normal">6.6.1 Least Squares Solutions and the Normal Equations</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.unique">6.6.2 Uniqueness of the Least Squares Solution</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter06.html#innerproductspace.subsec.linefit">6.6.3 Fitting a Straight Line to Data</a></div>
+<div class="toc-item toc-section"><a href="Chapter06.html#innerproductspace.sec.exercises">6.7 Exercises</a></div>
+</div></div>
+<div class="toc-chapter "><a href="Chapter07.html" class="chapter-link">CH 7: Eigenvalues and Eigenvectors</a><div class="toc-sections ">
+<div class="toc-item "><a href="Chapter07.html#eigenvalues.ch">Eigenvalues and Eigenvectors</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.eigen">7.1 Eigenvalues and Eigenvectors (U29)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.motivation">7.1.1 Diagonal Matrices and Powers of a Matrix</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.definition">7.1.2 Definition and Geometric Meaning</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.firstexamples">7.1.3 First Examples</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.charpoly">7.2 The Characteristic Polynomial (U30)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.chareq">7.2.1 The Characteristic Equation</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.eigenspaces">7.2.2 Computing Eigenvalues and Eigenspaces</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.complex">7.2.3 Complex Eigenvalues</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.invariants">7.2.4 Similar Matrices, Trace and Determinant</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.multiplicity">7.3 Algebraic and Geometric Multiplicity (U31)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.amgm">7.3.1 Definitions and Examples</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.gmleam">7.3.2 The Relation between the Two Multiplicities</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.distinct">7.3.3 Eigenvectors for Distinct Eigenvalues</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.diagonalization">7.4 Diagonalization by Similarity (U32)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.diagonalizable">7.4.1 Diagonalizable Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.criterion">7.4.2 A Criterion for Diagonalizability</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.procedure">7.4.3 The Procedure for Diagonalization</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.powers">7.4.4 Powers of a Matrix</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.realspecial">7.5 Symmetric, Skew-Symmetric and Orthogonal Matrices (U33)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.symmetric">7.5.1 Eigenvalues of Symmetric Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.skewsymmetric">7.5.2 Eigenvalues of Skew-Symmetric Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.orthogonal">7.5.3 Eigenvalues of Orthogonal Matrices</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.complexspecial">7.6 Hermitian, Unitary and Normal Matrices (U34)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.complexinner">7.6.1 The Inner Product on <span class="math">\(\mathbb{C}^n\)</span> and the Conjugate Transpose</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.hermitian">7.6.2 Hermitian and Skew-Hermitian Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.unitary">7.6.3 Unitary Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.normal">7.6.4 Normal Matrices</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.spectral">7.7 The Spectral Theorem for Real Symmetric Matrices (U35)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.orthdiag">7.7.1 Orthogonal Diagonalization</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.spectraltheorem">7.7.2 The Spectral Theorem</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.orthprocedure">7.7.3 The Procedure for Orthogonal Diagonalization</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.decomposition">7.7.4 The Spectral Decomposition</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.quadraticforms">7.8 Quadratic Forms (U36)</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.quadform">7.8.1 Quadratic Forms and Symmetric Matrices</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.principalaxes">7.8.2 The Principal Axes Theorem</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.classification">7.8.3 Classification of Quadratic Forms</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter07.html#eigenvalues.subsec.conics">7.8.4 Conic Sections</a></div>
+<div class="toc-item toc-section"><a href="Chapter07.html#eigenvalues.sec.exercises">7.9 Exercises</a></div>
+</div></div>
+</div>
+    </div>
+    <div id="content">
+        <h1 id="vectorsinRn.ch">Chapter 1: Vectors in <span class="math">\(\mathbb{R}^n\)</span></h1>
+We begin the course with a study of the structure of the space <span class="math">\(\mathbb{R}^n\)</span>. The purpose of this chapter is to
+establish four crucial notions, namely,
+<ol class="latex-enumerate"><li>the linear span of a set of vectors,
+</li><li>linear independence, 
+</li><li>a vector subspace of <span class="math">\(\mathbb{R}^n\)</span>, and 
+</li><li>a basis and the dimension of a subspace. 
+</li></ol>
+We introduce these notions in the concrete setting of <span class="math">\(\mathbb{R}^n\)</span>, where, for <span class="math">\(n \leq 3\)</span>, they admit a geometric illustration.  Further abstraction is postponed to <a href="Chapter05.html#abstractvectorspaces.ch">Chapter 5</a>, where we extend the above four notions to spaces of polynomials, matrices and functions satisfying certain axioms. The chapter assumes only the coordinate description of points in the plane and in space, and the arithmetic of real numbers.
+</p><p>
+In <a href="Chapter01.html#vectorsinRn.sec.space" class="internal-link">Section 1.1</a>, we define <span class="math">\(\mathbb{R}^n\)</span> and the two operations on its vectors, and state their algebraic rules. The section also introduces the dot product, the norm of a vector and the distance between two vectors to add to the geometric description of <span class="math">\(\mathbb{R}^n\)</span>. These are further taken up in <a href="Chapter06.html#innerproductspace.ch">Chapter 6</a>. <a href="Chapter01.html#vectorsinRn.sec.span" class="internal-link">Section 1.2</a> studies the linear span of a given set of vectors, its properties, and geometric interpretations. <a href="Chapter01.html#vectorsinRn.sec.independence" class="internal-link">Section 1.3</a> defines linear independence and dependence, and proves that independence is precisely the condition under which the coefficients in a linear combination are uniquely determined. <a href="Chapter01.html#vectorsinRn.sec.subspaces" class="internal-link">Section 1.4</a> takes up vector subspaces of <span class="math">\(\mathbb{R}^n\)</span> and proves that they are precisely the spans of finite sets of vectors. It also proves that the solution set of a homogeneous system of linear equations is a subspace, which is used in <a href="Chapter02.html#systemlinearequations.ch">Chapter 2</a>. Finally, <a href="Chapter03.html#vectorsinRn.sec.basis" class="internal-link">Section 3.1</a> defines a basis and the dimension of a subspace of <span class="math">\(\mathbb{R}^n\)</span>.
+<h2 id="vectorsinRn.sec.space">1.1 The Space <span class="math">\(\mathbb{R}^n\)</span> (U1)</h2>
+Throughout this book, <span class="math">\(\mathbb{R}\)</span> denotes the set of real numbers. We begin by defining <span class="math">\(\mathbb{R}^n\)</span> and the two operations, addition and scalar multiplication, that can be performed on its elements.
+</p><h3 id="vectorsinRn.subsec.geometry">1.1.1 Vectors and Their Geometric
+Representation</h3>
+We start with the definition of the set <span class="math">\(\mathbb{R}^n\)</span>.
+<div class="definition" id="vectorsinRn.def.rn">
+<div class="heading-container"><b class="heading">Definition 1.1 (The space <span class="math">\(\mathbb{R}^n\)</span>):</b></div>
+
+
+Let <span class="math">\(n\)</span> be a positive integer. The set <span class="math">\(\mathbb{R}^n\)</span> consists of all ordered lists of
+<span class="math">\(n\)</span> real numbers, written as columns, 
+<div class="math">\[
+\mathbb{R}^n = \left\{\,
+\boldsymbol{x} =
+\begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+\;:\; x_1, x_2, \ldots, x_n \in \mathbb{R} \,\right\}.
+\]</div>
+An element of <span class="math">\(\mathbb{R}^n\)</span> is called a <b>vector</b>, and the real numbers
+<span class="math">\(x_1,\ldots,x_n\)</span> are called its <b>components</b>. The number <span class="math">\(x_i\)</span> is the
+<span class="math">\(i\)</span>th component of <span class="math">\(\boldsymbol{x}\)</span>. 
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+<ul><li>Vectors will always be denoted by bold lowercase letters, and real numbers,
+which in this context are called <b>scalars</b>, by ordinary lowercase letters.
+</li><li>For notational convenience, we often write a vector as <span class="math">\(\boldsymbol{x} = (x_1, x_2, \ldots, x_n)\)</span>. The reader should read <span class="math">\((x_1,\ldots,x_n)\)</span> as a column from the outset.  The distinction is important from <a href="Chapter02.html#systemlinearequations.ch">Chapter 2</a> onwards, where columns and rows play different roles.
+</li><li>For <span class="math">\(n=1\)</span> the set <span class="math">\(\mathbb{R}^1\)</span> is just <span class="math">\(\mathbb{R}\)</span> itself. 
+</li></ul>
+
+</div>
+The cases <span class="math">\(n=2\)</span> and <span class="math">\(n=3\)</span> can be visualized, and it is important to develop geometric intuitions in these cases in order to understand the concepts in the abstract setup in later chapters.
+<div class="remark">
+<div class="heading-container"><b class="heading">Remark 1.1 (Position Vector):</b></div><p>
+Fix a rectangular coordinate system in the plane. A vector
+<span class="math">\(\boldsymbol{x}=(x_1,x_2)\)</span> in <span class="math">\(\mathbb{R}^2\)</span> may be represented in two ways:
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{x}\)</span> may be regarded as the point of the plane with coordinates <span class="math">\(x_1\)</span> and <span class="math">\(x_2\)</span>; or 
+</li><li>it may be regarded as an arrow drawn from the origin to that point. 
+</li></ol>
+The second representation is the more useful one, because the operations we are about to define have a clear meaning in terms of arrows. An arrow drawn from the origin in this way is called the <b>position vector</b> of the point.
+</p><p>
+The same idea as above applies in <span class="math">\(\mathbb{R}^3\)</span> with three coordinate axes. 
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+<ul><li>Two vectors <span class="math">\(\boldsymbol{x}=(x_1,\ldots,x_n)\)</span> and <span class="math">\(\boldsymbol{y}=(y_1,\ldots,y_n)\)</span> in <span class="math">\(\mathbb{R}^n\)</span> are said to be equal if their corresponding components are equal, <i>i.e.,</i> <span class="math">\(x_j = y_j\)</span>, <span class="math">\(j=1,2,\ldots, n\)</span>.
+</li><li>An arrow of the same length and direction drawn from a point other than the
+origin represents the same vector. Two arrows represent the same vector exactly
+when one can be moved onto the other without rotating it or changing its
+length. We shall use position vectors almost exclusively, but this observation
+explains why the parallelogram law in <a href="Chapter01.html#vectorsinRn.subsec.operations" class="internal-link">Subsection 1.1.2</a> holds.
+</li></ul>
+
+</div><h3 id="vectorsinRn.subsec.operations">1.1.2 Addition and Scalar
+Multiplication</h3>
+The two operations, addition and scalar multiplication, act componentwise and are defined as follows:
+<div class="definition" id="vectorsinRn.def.operations">
+<div class="heading-container"><b class="heading">Definition 1.2 (Addition and scalar multiplication):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x}=(x_1,\ldots,x_n)\)</span> and <span class="math">\(\boldsymbol{y}=(y_1,\ldots,y_n)\)</span> be vectors in
+<span class="math">\(\mathbb{R}^n\)</span> and let <span class="math">\(c \in \mathbb{R}\)</span>. The <b>sum</b> <span class="math">\(\boldsymbol{x}+\boldsymbol{y}\)</span> and the
+<b>scalar multiple</b> <span class="math">\(c\,\boldsymbol{x}\)</span> are the vectors in <span class="math">\(\mathbb{R}^n\)</span> defined by
+<div class="math">\[
+\boldsymbol{x}+\boldsymbol{y} =
+\begin{bmatrix} x_1+y_1 \\ x_2+y_2 \\ \vdots \\ x_n+y_n \end{bmatrix},
+\qquad
+c\,\boldsymbol{x} =
+\begin{bmatrix} c\,x_1 \\ c\,x_2 \\ \vdots \\ c\,x_n \end{bmatrix}.
+\]</div>
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+<ul><li>The <b>zero vector</b> <span class="math">\(\boldsymbol{0}\)</span> is the vector all of whose components are
+zero. 
+</li><li>The <b>negative</b> of <span class="math">\(\boldsymbol{x}\)</span> is <span class="math">\(-\boldsymbol{x} = (-1)\boldsymbol{x}\)</span>. We
+write <span class="math">\(\boldsymbol{x}-\boldsymbol{y}\)</span> for <span class="math">\(\boldsymbol{x}+(-\boldsymbol{y})\)</span>.
+</li></ul>
+
+</div>
+Observe that the sum of two vectors is defined only when both lie in the same
+<span class="math">\(\mathbb{R}^n\)</span>. There is no meaning to be attached to the sum of a vector in <span class="math">\(\mathbb{R}^2\)</span> and
+a vector in <span class="math">\(\mathbb{R}^3\)</span>.
+<div class="example" id="vectorsinRn.ex.compute">
+<div class="heading-container"><b class="heading">Example 1.1 (Computing sums and scalar multiples):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x}=(2,-1,4)\)</span> and <span class="math">\(\boldsymbol{y}=(3,5,-2)\)</span> in <span class="math">\(\mathbb{R}^3\)</span>. Then
+<div class="math">\[
+\boldsymbol{x}+\boldsymbol{y} = (2+3,\; -1+5,\; 4-2) = (5,4,2),
+\]</div>
+<div class="math">\[
+3\boldsymbol{x} = (6,-3,12),
+\qquad
+\boldsymbol{x}-\boldsymbol{y} = (2-3,\; -1-5,\; 4+2) = (-1,-6,6).
+\]</div>
+Also <span class="math">\(0\,\boldsymbol{x} = (0,0,0) = \boldsymbol{0}\)</span>.
+
+</div>
+<div class="remark">
+<div class="heading-container"><b class="heading">Remark 1.2 (Geometric Interpretation):</b></div><p>
+Both operations defined above have a geometric meaning in <span class="math">\(\mathbb{R}^2\)</span> and <span class="math">\(\mathbb{R}^3\)</span>.
+<ol class="latex-enumerate"><li>Represent <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> by arrows from the origin. If the arrow representing <span class="math">\(\boldsymbol{y}\)</span> is moved so that its tail sits at the head of <span class="math">\(\boldsymbol{x}\)</span>, then the
+arrow from the origin to the new head is <span class="math">\(\boldsymbol{x}+\boldsymbol{y}\)</span>. Equivalently,
+<span class="math">\(\boldsymbol{x}+\boldsymbol{y}\)</span> is the diagonal of the parallelogram whose two sides at the
+origin are <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span>, as shown in <a href="Chapter01.html#parallelogram.law.fig">Figure 1.1</a>(a) for <span class="math">\(\mathbb{R}^2\)</span>. This is the <b>parallelogram law</b>.
+</li><li>The vector <span class="math">\(c\,\boldsymbol{x}\)</span> points in the same direction as <span class="math">\(\boldsymbol{x}\)</span> when <span class="math">\(c>0\)</span>
+and in the opposite direction when <span class="math">\(c<0\)</span>. In both cases, the arrow
+representing <span class="math">\(c\,\boldsymbol{x}\)</span> is <span class="math">\(|c|\)</span> times as long as the arrow representing
+<span class="math">\(\boldsymbol{x}\)</span>. When <span class="math">\(c=0\)</span> the result is <span class="math">\(\boldsymbol{0}\)</span>.
+The set of all scalar multiples of a single nonzero vector <span class="math">\(\boldsymbol{x}\)</span> is thus
+the line through the origin containing <span class="math">\(\boldsymbol{x}\)</span> (see
+<a href="Chapter01.html#parallelogram.law.fig">Figure 1.1</a>(b)). We shall return to this
+observation in <a href="Chapter01.html#vectorsinRn.sec.span" class="internal-link">Section 1.2</a>, where it becomes the first example
+of a span.
+</li></ol>
+
+</div>
+<div class="latex-figure" id="parallelogram.law.fig">
+<img src="Figures/VectorOperations.png" alt="">
+<div class="figure-caption"><p>Figure 1.1: The two operations in <span class="math">\(\mathbb{R}^2\)</span>. In (a) the sum <span class="math">\(\boldsymbol{x}+\boldsymbol{y}\)</span> is the
+diagonal of the parallelogram whose sides at the origin are <span class="math">\(\boldsymbol{x}\)</span> and
+<span class="math">\(\boldsymbol{y}\)</span>; the dashed arrows are the copies of <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> translated to
+the heads of <span class="math">\(\boldsymbol{y}\)</span> and <span class="math">\(\boldsymbol{x}\)</span>, respectively. In (b) the scalar multiples of a nonzero
+vector <span class="math">\(\boldsymbol{x}\)</span> fill the dashed line through the origin containing
+<span class="math">\(\boldsymbol{x}\)</span>.</p></div>
+</div>
+The two operations obey the following rules, which can be proved by comparing
+the two sides componentwise and appealing to the corresponding property of real
+numbers.
+<div class="theorem" id="vectorsinRn.thm.properties">
+<div class="heading-container"><b class="heading">Theorem 1.1 (Algebraic properties of <span class="math">\(\mathbb{R}^n\)</span>):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x}, \boldsymbol{y}, \boldsymbol{z} \in \mathbb{R}^n\)</span> and let <span class="math">\(c,d \in \mathbb{R}\)</span>. Then
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{x}+\boldsymbol{y} = \boldsymbol{y}+\boldsymbol{x}\)</span>;
+    </li><li><span class="math">\((\boldsymbol{x}+\boldsymbol{y})+\boldsymbol{z} = \boldsymbol{x}+(\boldsymbol{y}+\boldsymbol{z})\)</span>;
+    </li><li><span class="math">\(\boldsymbol{x}+\boldsymbol{0} = \boldsymbol{x}\)</span>;
+    </li><li><span class="math">\(\boldsymbol{x}+(-\boldsymbol{x}) = \boldsymbol{0}\)</span>;
+    </li><li><span class="math">\(c\,(\boldsymbol{x}+\boldsymbol{y}) = c\,\boldsymbol{x} + c\,\boldsymbol{y}\)</span>;
+    </li><li><span class="math">\((c+d)\,\boldsymbol{x} = c\,\boldsymbol{x} + d\,\boldsymbol{x}\)</span>;
+    </li><li><span class="math">\(c\,(d\,\boldsymbol{x}) = (cd)\,\boldsymbol{x}\)</span>;
+    </li><li><span class="math">\(1\,\boldsymbol{x} = \boldsymbol{x}\)</span>.
+</li></ol>
+
+</div>
+The proofs are left to the reader as an exercise. 
+</p><p>
+The following consequences of <a href="Chapter01.html#vectorsinRn.thm.properties">Theorem 1.1</a> are often used.
+<div class="proposition" id="vectorsinRn.prop.zero">
+<div class="heading-container"><b class="heading">Proposition 1.1:</b></div>
+
+
+For every <span class="math">\(\boldsymbol{x}\in\mathbb{R}^n\)</span> and every <span class="math">\(c\in\mathbb{R}\)</span>,
+<div class="math">\[
+0\,\boldsymbol{x} = \boldsymbol{0}
+\qquad\text{and}\qquad
+c\,\boldsymbol{0} = \boldsymbol{0} .
+\]</div>
+Moreover, if <span class="math">\(c\,\boldsymbol{x} = \boldsymbol{0}\)</span> then either <span class="math">\(c=0\)</span> or <span class="math">\(\boldsymbol{x}=\boldsymbol{0}\)</span>.
+
+</div>
+The proof is left to the reader as an exercise.
+<h3 id="vectorsinRn.subsec.dot">1.1.3 Length, Distance and the Dot
+Product</h3>
+We now introduce another operation on vectors, the dot product.
+Unlike addition and scalar multiplication, it assigns a real number to a pair
+of vectors. This operation is used to define the length of a vector and
+the distance between two vectors. These notions are taken up again in
+<a href="Chapter06.html#innerproductspace.ch">Chapter 6</a>.
+</p><div class="definition" id="vectorsinRn.def.dot">
+<div class="heading-container"><b class="heading">Definition 1.3 (Dot product, norm and distance):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x}=(x_1,\ldots,x_n)\)</span> and <span class="math">\(\boldsymbol{y}=(y_1,\ldots,y_n)\)</span> be vectors in
+<span class="math">\(\mathbb{R}^n\)</span>. The <b>dot product</b> of <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> is the real number
+<div class="math">\[
+\boldsymbol{x}\cdot\boldsymbol{y} = x_1y_1 + x_2y_2 + \cdots + x_ny_n
+= \sum_{i=1}^{n} x_iy_i .
+\]</div>
+The <b>norm</b> of <span class="math">\(\boldsymbol{x}\)</span>, written <span class="math">\(\|\boldsymbol{x}\|\)</span>, is the nonnegative real
+number
+<div class="math">\[
+\|\boldsymbol{x}\| = \sqrt{\boldsymbol{x}\cdot\boldsymbol{x}}
+= \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2},
+\]</div>
+and the <b>distance</b> between <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> is
+<span class="math">\(\|\boldsymbol{x}-\boldsymbol{y}\|\)</span>. A vector of norm <span class="math">\(1\)</span> is called a <b>unit vector</b>.
+The vectors <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> are said to be <b>orthogonal</b> if
+<span class="math">\(\boldsymbol{x}\cdot\boldsymbol{y}=0\)</span>.
+
+</div><p>
+In <span class="math">\(\mathbb{R}^2\)</span> and <span class="math">\(\mathbb{R}^3\)</span>, the norm is the ordinary length of the arrow
+representing <span class="math">\(\boldsymbol{x}\)</span> (this follows from the theorem of
+Pythagoras), and the distance defined above is the ordinary distance
+between two points. For <span class="math">\(n \geq 4\)</span> there
+is no notion of length available beforehand to compare with, and the
+definition is taken as the meaning of length and distance. For every
+<span class="math">\(n\)</span>, the number <span class="math">\(\|\boldsymbol{x}-\boldsymbol{y}\|\)</span> is called the <b>Euclidean distance</b>
+between <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span>.
+</p><div class="example" id="vectorsinRn.ex.dot">
+<div class="heading-container"><b class="heading">Example 1.2 (Norm, distance and orthogonality):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x}=(1,2,-2)\)</span> and <span class="math">\(\boldsymbol{y}=(4,0,2)\)</span> in <span class="math">\(\mathbb{R}^3\)</span>. Then
+<div class="math">\[
+\boldsymbol{x}\cdot\boldsymbol{y} = (1)(4) + (2)(0) + (-2)(2) = 4 + 0 - 4 = 0,
+\]</div>
+so <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> are orthogonal. Their norms are
+<div class="math">\[
+\|\boldsymbol{x}\| = \sqrt{1+4+4} = 3,
+\qquad
+\|\boldsymbol{y}\| = \sqrt{16+0+4} = \sqrt{20} = 2\sqrt{5},
+\]</div>
+and the distance between them is
+<div class="math">\[
+\|\boldsymbol{x}-\boldsymbol{y}\| = \|(-3,2,-4)\| = \sqrt{9+4+16} = \sqrt{29}.
+\]</div>
+Since <span class="math">\(\|\boldsymbol{x}\|=3\)</span>, the vector <span class="math">\(\tfrac{1}{3}\boldsymbol{x} =
+\bigl(\tfrac13,\tfrac23,-\tfrac23\bigr)\)</span> is a unit vector in the same direction
+as <span class="math">\(\boldsymbol{x}\)</span>.
+
+</div><p>
+The construction at the end of the example works in general: if
+<span class="math">\(\boldsymbol{x} \neq \boldsymbol{0}\)</span> then <span class="math">\(\boldsymbol{x}/\|\boldsymbol{x}\|\)</span> is a unit vector, and the
+passage from <span class="math">\(\boldsymbol{x}\)</span> to <span class="math">\(\boldsymbol{x}/\|\boldsymbol{x}\|\)</span> is called
+<b>normalisation</b>.
+</p><div class="proposition" id="vectorsinRn.prop.dot">
+<div class="heading-container"><b class="heading">Proposition 1.2 (Properties of the dot product):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x},\boldsymbol{y},\boldsymbol{z}\in\mathbb{R}^n\)</span> and <span class="math">\(c\in\mathbb{R}\)</span>. Then
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{x}\cdot\boldsymbol{y} = \boldsymbol{y}\cdot\boldsymbol{x}\)</span>;
+    </li><li><span class="math">\(\boldsymbol{x}\cdot(\boldsymbol{y}+\boldsymbol{z})
+          = \boldsymbol{x}\cdot\boldsymbol{y} + \boldsymbol{x}\cdot\boldsymbol{z}\)</span>;
+    </li><li><span class="math">\((c\,\boldsymbol{x})\cdot\boldsymbol{y} = c\,(\boldsymbol{x}\cdot\boldsymbol{y})\)</span>;
+    </li><li><span class="math">\(\boldsymbol{x}\cdot\boldsymbol{x} \geq 0\)</span>, with equality if and only if
+          <span class="math">\(\boldsymbol{x}=\boldsymbol{0}\)</span>.
+</li></ol>
+Consequently <span class="math">\(\|c\,\boldsymbol{x}\| = |c|\,\|\boldsymbol{x}\|\)</span>, and <span class="math">\(\|\boldsymbol{x}\|=0\)</span> if and
+only if <span class="math">\(\boldsymbol{x}=\boldsymbol{0}\)</span>.
+
+</div>
+All four properties follow directly from
+<a href="Chapter01.html#vectorsinRn.def.dot">Definition 1.3</a>, and the proofs are left to the reader as an
+exercise. 
+</p><p>
+<a href="Chapter01.html#vectorsinRn.def.dot">Definition 1.3</a> called two vectors orthogonal when their dot product
+vanishes. The following problem shows that this algebraic condition agrees with
+the geometric notion of perpendicularity.
+</p><div class="problem" id="vectorsinRn.prob.pythagoras">
+<div class="heading-container"><b class="heading">Problem 1.1:</b></div>
+
+
+Let <span class="math">\(\boldsymbol{x},\boldsymbol{y}\in\mathbb{R}^n\)</span>. Prove the <b>parallelogram identity</b>
+<div class="math">\[
+\|\boldsymbol{x}+\boldsymbol{y}\|^2 + \|\boldsymbol{x}-\boldsymbol{y}\|^2
+= 2\|\boldsymbol{x}\|^2 + 2\|\boldsymbol{y}\|^2 ,
+\]</div>
+and deduce that <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span> are orthogonal if and only if
+<div class="math">\[
+\|\boldsymbol{x}+\boldsymbol{y}\|^2 = \|\boldsymbol{x}\|^2 + \|\boldsymbol{y}\|^2 .
+\]</div>
+
+</div><p>
+The second statement of <a href="Chapter01.html#vectorsinRn.prob.pythagoras">Problem 1.1</a> is the <b>theorem of
+Pythagoras</b> in <span class="math">\(\mathbb{R}^n\)</span>, which may be stated as follows.
+</p><p>
+<i>The square on one side of a triangle equals the sum of the
+squares on the other two sides precisely when those two sides are
+orthogonal in the sense of <a href="Chapter01.html#vectorsinRn.def.dot">Definition 1.3</a>.</i>
+</p><p>
+The above is the familiar statement of elementary geometry in <span class="math">\(\mathbb{R}^2\)</span> and
+<span class="math">\(\mathbb{R}^3\)</span>. For <span class="math">\(n \geq 4\)</span> there is no figure to appeal to, but the
+equivalence was proved in <a href="Chapter01.html#vectorsinRn.prob.pythagoras">Problem 1.1</a> and holds in
+every <span class="math">\(\mathbb{R}^n\)</span>. This is what justifies the use of the geometric word
+<i>orthogonal</i> in <a href="Chapter01.html#vectorsinRn.def.dot">Definition 1.3</a>.
+</p><div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+The dot product is not needed for the theory of span, independence, subspaces
+and bases developed in the rest of this chapter. It is introduced here because
+it is the natural companion of the geometric picture, and because it will be
+used constantly from <a href="Chapter06.html#innerproductspace.ch">Chapter 6</a> onwards. There the four
+properties of <a href="Chapter01.html#vectorsinRn.prop.dot">Proposition 1.2</a> are promoted to axioms, exactly as
+the eight properties of <a href="Chapter01.html#vectorsinRn.thm.properties">Theorem 1.1</a> are promoted to
+axioms in <a href="Chapter05.html#abstractvectorspaces.ch">Chapter 5</a>. The relation between
+<span class="math">\(\boldsymbol{x}\cdot\boldsymbol{y}\)</span> and the angle between <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span>, and the
+Cauchy--Schwarz inequality that makes that relation meaningful, are also
+deferred to <a href="Chapter06.html#innerproductspace.ch">Chapter 6</a>.
+
+</div>
+<h2 id="vectorsinRn.sec.span">1.2 Linear Combinations and Linear Span (U2)</h2>
+Given the set of vectors <span class="math">\(S = \{\boldsymbol{e}_1=(1,0), \boldsymbol{e}_2=(0,1)\}\)</span>, we can see that every vector <span class="math">\(\boldsymbol{x}=(x_1,x_2)\)</span> of <span class="math">\(\mathbb{R}^2\)</span> can be obtained from <span class="math">\(S\)</span> by addition and scalar
+multiplication, since <span class="math">\(\boldsymbol{x} = x_1\boldsymbol{e}_1 + x_2\boldsymbol{e}_2\)</span>. An expression of this kind is called a <b>linear combination</b> of <span class="math">\(\boldsymbol{e}_1\)</span> and <span class="math">\(\boldsymbol{e}_2\)</span>. 
+</p><p>
+We now ask a general question:
+</p><p>
+<i>For a given set of vectors <span class="math">\(S\)</span> in <span class="math">\(\mathbb{R}^n\)</span>, which set <span class="math">\(W\)</span> of vectors can be constructed from <span class="math">\(S\)</span> by linear combinations?</i>
+</p><p>
+This set <span class="math">\(W\)</span> is called the <b>linear span</b> of <span class="math">\(S\)</span>. We study both these concepts in detail.
+<h3 id="vectorsinRn.subsec.combinations">1.2.1 Linear Combinations</h3>
+We start our discussion with the definition of a linear combination of vectors.
+</p><div class="definition" id="vectorsinRn.def.lincomb">
+<div class="heading-container"><b class="heading">Definition 1.4 (Linear combination):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1, \boldsymbol{v}_2, \ldots, \boldsymbol{v}_k\)</span> be vectors in <span class="math">\(\mathbb{R}^n\)</span>. A vector
+<span class="math">\(\boldsymbol{w} \in \mathbb{R}^n\)</span> is called a <b>linear combination</b> of
+<span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> if there exist scalars
+<span class="math">\(c_1, c_2, \ldots, c_k \in \mathbb{R}\)</span> such that
+<div class="math">\[
+\boldsymbol{w} = c_1\boldsymbol{v}_1 + c_2\boldsymbol{v}_2 + \cdots + c_k\boldsymbol{v}_k
+= \sum_{i=1}^{k} c_i \boldsymbol{v}_i .
+\]</div>
+The scalars <span class="math">\(c_1,\ldots,c_k\)</span> are called the <b>coefficients</b> of the linear
+combination.
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+Taking <span class="math">\(c_1=c_2=\ldots=c_k=0\)</span> in the above definition shows that <span class="math">\(\boldsymbol{0}\)</span> is a linear combination of any
+list of vectors.
+
+</div>
+We now ask the following question:
+</p><p>
+<i>Is a vector in <span class="math">\(\mathbb{R}^n\)</span> a linear combination of <span class="math">\(k\)</span> given vectors in <span class="math">\(\mathbb{R}^n\)</span>?</i>
+</p><p>
+This question reduces to the solvability of a system of linear equations, as illustrated in the following example.
+<div class="example" id="vectorsinRn.ex.lincomb">
+<div class="heading-container"><b class="heading">Example 1.3 (Testing whether a vector is a linear combination):</b></div><p>
+Let <span class="math">\(\boldsymbol{v}_1=(1,2,-1)\)</span> and <span class="math">\(\boldsymbol{v}_2=(6,4,2)\)</span> in <span class="math">\(\mathbb{R}^3\)</span>. We ask whether
+<span class="math">\(\boldsymbol{w}=(9,2,7)\)</span> is a linear combination of <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span>.
+</p><p>
+We must be able to find scalars <span class="math">\(c_1,c_2\)</span> such that
+<span class="math">\(\boldsymbol{w}=c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2.\)</span>
+That is,
+<div class="math">\[
+(9,2,7) = c_1(1,2,-1) + c_2(6,4,2)
+= (c_1+6c_2,\; 2c_1+4c_2,\; -c_1+2c_2).
+\]</div>
+The above single vector equation leads to the system of three linear equations
+<div class="math">\[
+c_1 + 6c_2 = 9, \qquad 2c_1 + 4c_2 = 2, \qquad -c_1 + 2c_2 = 7.
+\]</div>
+Thus, we see that <span class="math">\(\boldsymbol{w}\)</span> is a linear combination of <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> if and only if the above system is solvable.
+</p><p>
+Subtracting twice the first equation from the second gives <span class="math">\(-8c_2=-16\)</span>, so
+<span class="math">\(c_2=2\)</span>; the first equation then gives <span class="math">\(c_1=9-12=-3\)</span>. These values also satisfy
+the third equation, since <span class="math">\(-(-3)+2(2)=7\)</span>. Hence
+<div class="math">\[
+\boldsymbol{w} = -3\,\boldsymbol{v}_1 + 2\,\boldsymbol{v}_2,
+\]</div>
+and <span class="math">\(\boldsymbol{w}\)</span> is a linear combination of <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span>.
+</p><p>
+Now consider <span class="math">\(\boldsymbol{w}' = (4,-1,8)\)</span>. The same reasoning leads to
+<div class="math">\[
+c_1 + 6c_2 = 4, \qquad 2c_1 + 4c_2 = -1, \qquad -c_1 + 2c_2 = 8 .
+\]</div>
+Adding the first and third equations gives <span class="math">\(8c_2=12\)</span>, so <span class="math">\(c_2 = 3/2\)</span>, and the
+first equation then gives <span class="math">\(c_1 = 4-9 = -5\)</span>. Substituting these values into the
+second equation gives <span class="math">\(2(-5)+4(3/2) = -4\)</span>, which is not <span class="math">\(-1\)</span>. The three
+equations have no common solution, and therefore <span class="math">\(\boldsymbol{w}'\)</span> is not a linear
+combination of <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span>.
+
+</div><div class="remark" id="vectorsinRn.rem.system">
+<div class="heading-container"><b class="heading">Remark 1.3:</b></div><p>
+From the above example, we see that asking whether <span class="math">\(\boldsymbol{w}\)</span> is a linear
+combination of <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> in <span class="math">\(\mathbb{R}^n\)</span> always amounts to asking
+whether a system of <span class="math">\(n\)</span> equations in the <span class="math">\(k\)</span> unknowns <span class="math">\(c_1,\ldots,c_k\)</span> has a
+solution. In <a href="Chapter02.html#systemlinearequations.ch">Chapter 2</a> we develop a systematic procedure,
+Gauss elimination, which answers such questions without the improvisation used
+above. Until then the systems appearing in examples and exercises are small
+enough to be solved directly.
+
+</div><h3 id="vectorsinRn.subsec.span">1.2.2 The Linear Span</h3>
+In the previous subsection, we asked whether a single vector can be written as a linear combination of a given set of vectors.  In this subsection, we collect all the vectors that can be so written into a single set.
+<div class="definition" id="vectorsinRn.def.span">
+<div class="heading-container"><b class="heading">Definition 1.5 (Linear span):</b></div>
+
+
+Let <span class="math">\(S=\{\boldsymbol{v}_1,\boldsymbol{v}_2,\ldots,\boldsymbol{v}_k\}\)</span> be a finite set of vectors in
+<span class="math">\(\mathbb{R}^n\)</span>. The <b>linear span</b> of <span class="math">\(S\)</span>, written <span class="math">\(\textrm{span}(S)\)</span> or
+<span class="math">\(\textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span>, is the set of all linear combinations of
+the vectors in <span class="math">\(S\)</span> defined as
+<div class="math">\[
+\textrm{span}(S) = \bigl\{\, c_1\boldsymbol{v}_1 + c_2\boldsymbol{v}_2 + \cdots + c_k\boldsymbol{v}_k
+\;:\; c_1, c_2, \ldots, c_k \in \mathbb{R} \,\bigr\} \subseteq \mathbb{R}^n.
+\]</div>
+By convention <span class="math">\(\textrm{span}(\emptyset) = \{\boldsymbol{0}\}\)</span>.
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{0} \in \textrm{span}(S)\)</span> for every <span class="math">\(S\)</span>. 
+</li><li>Each <span class="math">\(\boldsymbol{v}_i\)</span> lies in <span class="math">\(\textrm{span}(S)\)</span> (how?).
+</li></ol>
+
+</div>
+The following problem records a simple observation that is used later.
+<div class="problem" id="vectorsinRn.prob.monotone">
+<div class="heading-container"><b class="heading">Problem 1.2:</b></div>
+
+
+Let <span class="math">\(S\)</span> and <span class="math">\(T\)</span> be finite sets of vectors in <span class="math">\(\mathbb{R}^n\)</span> with <span class="math">\(S \subseteq T\)</span>. Prove
+that <span class="math">\(\textrm{span}(S) \subseteq \textrm{span}(T)\)</span>.
+
+</div><div class="example" id="vectorsinRn.ex.standard">
+<div class="heading-container"><b class="heading">Example 1.4 (The standard unit vectors span <span class="math">\(\mathbb{R}^n\)</span>):</b></div>
+
+
+For <span class="math">\(i=1,\ldots,n\)</span>, let <span class="math">\(\boldsymbol{e}_i \in \mathbb{R}^n\)</span> be the vector whose <span class="math">\(i\)</span>th component
+is <span class="math">\(1\)</span> and all other components are <span class="math">\(0\)</span>. That is,
+<div class="math">\[
+\boldsymbol{e}_1 = (1,0,0,\ldots,0), \quad
+\boldsymbol{e}_2 = (0,1,0,\ldots,0), \quad \ldots, \quad
+\boldsymbol{e}_n = (0,0,0,\ldots,1).
+\]</div>
+These are called the <b>standard unit vectors</b> of <span class="math">\(\mathbb{R}^n\)</span>. Every
+<span class="math">\(\boldsymbol{x}=(x_1,\ldots,x_n) \in \mathbb{R}^n\)</span> satisfies
+<div class="math">\[
+\boldsymbol{x} = x_1\boldsymbol{e}_1 + x_2\boldsymbol{e}_2 + \cdots + x_n\boldsymbol{e}_n.
+\]</div>
+Hence
+<div class="math">\[
+\textrm{span}\{\boldsymbol{e}_1,\boldsymbol{e}_2,\ldots,\boldsymbol{e}_n\} = \mathbb{R}^n.
+\]</div>
+
+</div><div class="example" id="vectorsinRn.ex.geometry">
+<div class="heading-container"><b class="heading">Example 1.5 (Geometric description of spans in <span class="math">\(\mathbb{R}^2\)</span> and <span class="math">\(\mathbb{R}^3\)</span>):</b></div>
+
+
+<ol class="latex-enumerate"><li><b>Line through the origin:</b>
+Let <span class="math">\(\boldsymbol{v}\)</span> be a nonzero vector of <span class="math">\(\mathbb{R}^2\)</span>. Then
+<span class="math">\(\textrm{span}\{\boldsymbol{v}\} = \{\,c\,\boldsymbol{v} : c \in \mathbb{R}\,\}\)</span> is the set of all scalar
+multiples of <span class="math">\(\boldsymbol{v}\)</span>, which was identified in
+<a href="Chapter01.html#vectorsinRn.subsec.operations" class="internal-link">Subsection 1.1.2</a> as the line through the origin containing
+<span class="math">\(\boldsymbol{v}\)</span>.
+</li><li><b>Plane through the origin:</b>
+Let <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> be nonzero vectors of <span class="math">\(\mathbb{R}^3\)</span>, neither of which
+is a scalar multiple of the other. That is, there exists no scalar <span class="math">\(c\in \mathbb{R}\)</span> such that <span class="math">\(\boldsymbol{v}_1 = c \boldsymbol{v}_2\)</span> or <span class="math">\(\boldsymbol{v}_2 = c\,\boldsymbol{v}_1\)</span>.
+Then <span class="math">\(\textrm{span}\{\boldsymbol{v}_1,\boldsymbol{v}_2\}\)</span> consists
+of all vectors <span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2\)</span>. As <span class="math">\(c_1\)</span> and <span class="math">\(c_2\)</span> range over
+<span class="math">\(\mathbb{R}\)</span>, the head of this vector sweeps out the plane through the origin
+containing both the vectors <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span>.
+</p><p>
+If, on the other hand, <span class="math">\(\boldsymbol{v}_2 = c\,\boldsymbol{v}_1\)</span> for some <span class="math">\(c\in\mathbb{R}\)</span>, then
+<span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2 = (c_1+c_2 c)\boldsymbol{v}_1\)</span>, so
+<span class="math">\(\textrm{span}\{\boldsymbol{v}_1,\boldsymbol{v}_2\} = \textrm{span}\{\boldsymbol{v}_1\}\)</span> is only a line. Two vectors
+therefore span a plane in some cases and only a line in others. Deciding
+which case occurs is the subject of <a href="Chapter01.html#vectorsinRn.sec.independence" class="internal-link">Section 1.3</a>.
+</li></ol>
+Finally, <span class="math">\(\textrm{span}\{\boldsymbol{0}\} = \{\boldsymbol{0}\}\)</span>, since every scalar multiple of
+<span class="math">\(\boldsymbol{0}\)</span> is <span class="math">\(\boldsymbol{0}\)</span>.
+
+</div><p>
+The examples suggest that a span is always a set containing the origin.  A span also has two further properties, stated in the following theorem.
+</p><div class="theorem" id="vectorsinRn.thm.spanclosed">
+<div class="heading-container"><b class="heading">Theorem 1.2 (Closure properties of a span):</b></div>
+
+
+Let <span class="math">\(S=\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> be a finite set of vectors in <span class="math">\(\mathbb{R}^n\)</span> and
+write <span class="math">\(W=\textrm{span}(S)\)</span>. Then
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{0} \in W\)</span>;
+    </li><li>if <span class="math">\(\boldsymbol{x} \in W\)</span> and <span class="math">\(\boldsymbol{y} \in W\)</span>, then <span class="math">\(\boldsymbol{x}+\boldsymbol{y} \in W\)</span>;
+    </li><li>if <span class="math">\(\boldsymbol{x} \in W\)</span> and <span class="math">\(c \in \mathbb{R}\)</span>, then <span class="math">\(c\,\boldsymbol{x} \in W\)</span>.
+</li></ol>
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+(1) Taking <span class="math">\(c_1=\cdots=c_k=0\)</span> in <a href="Chapter01.html#vectorsinRn.def.span">Definition 1.5</a> gives <span class="math">\(\boldsymbol{0}
+\in W\)</span>.
+</p><p>
+(2) Let <span class="math">\(\boldsymbol{x},\boldsymbol{y} \in W\)</span>. By definition there are scalars
+<span class="math">\(a_1,\ldots,a_k\)</span> and <span class="math">\(b_1,\ldots,b_k\)</span> with
+<div class="math">\[
+\boldsymbol{x} = \sum_{i=1}^{k} a_i\boldsymbol{v}_i
+\qquad\text{and}\qquad
+\boldsymbol{y} = \sum_{i=1}^{k} b_i\boldsymbol{v}_i .
+\]</div>
+Using parts (1), (2) and (6) of <a href="Chapter01.html#vectorsinRn.thm.properties">Theorem 1.1</a> to regroup
+the terms,
+<div class="math">\[
+\boldsymbol{x}+\boldsymbol{y}
+= \sum_{i=1}^{k} a_i\boldsymbol{v}_i + \sum_{i=1}^{k} b_i\boldsymbol{v}_i
+= \sum_{i=1}^{k} (a_i+b_i)\,\boldsymbol{v}_i ,
+\]</div>
+which is again a linear combination of <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span>. Hence
+<span class="math">\(\boldsymbol{x}+\boldsymbol{y} \in W\)</span>.
+</p><p>
+(3) With <span class="math">\(\boldsymbol{x}\)</span> as above and <span class="math">\(c\in\mathbb{R}\)</span>, parts (5) and (7) of
+<a href="Chapter01.html#vectorsinRn.thm.properties">Theorem 1.1</a> give
+<div class="math">\[
+c\,\boldsymbol{x} = c\sum_{i=1}^{k} a_i\boldsymbol{v}_i = \sum_{i=1}^{k} (c\,a_i)\,\boldsymbol{v}_i ,
+\]</div>
+so <span class="math">\(c\,\boldsymbol{x} \in W\)</span>.
+
+</div>
+An important consequence of the above theorem is the following. 
+<div class="problem" id="vectorsinRn.prob.spanofspan">
+<div class="heading-container"><b class="heading">Problem 1.3:</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span> and let
+<span class="math">\(\boldsymbol{u}_1,\ldots,\boldsymbol{u}_m \in \textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span>. Prove that
+<div class="math">\[
+\textrm{span}\{\boldsymbol{u}_1,\ldots,\boldsymbol{u}_m\} \subseteq
+\textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\} .
+\]</div>
+
+</div><div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+The three properties in <a href="Chapter01.html#vectorsinRn.thm.spanclosed">Theorem 1.2</a> are exactly the
+conditions that will define a <i>subspace</i> of <span class="math">\(\mathbb{R}^n\)</span> in
+<a href="Chapter01.html#vectorsinRn.sec.subspaces" class="internal-link">Section 1.4</a>. The theorem therefore says that every span is
+a subspace. The converse is also true, and is proved in
+<a href="Chapter01.html#vectorsinRn.sec.subspaces" class="internal-link">Section 1.4</a>: every subspace of <span class="math">\(\mathbb{R}^n\)</span> is the span of some
+finite set of vectors. The two notions describe the same objects, one by
+construction and the other by a property.
+
+</div>
+The following theorem determines which vectors of a set are redundant.
+<div class="theorem" id="vectorsinRn.thm.redundant">
+<div class="heading-container"><b class="heading">Theorem 1.3 (Removing a redundant vector):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> and <span class="math">\(\boldsymbol{w}\)</span> be vectors in <span class="math">\(\mathbb{R}^n\)</span>. Then
+<div class="math">\[
+\textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k,\boldsymbol{w}\}
+= \textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}
+\qquad\text{if and only if}\qquad
+\boldsymbol{w} \in \textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\} .
+\]</div>
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Write <span class="math">\(W=\textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> and
+<span class="math">\(W'=\textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k,\boldsymbol{w}\}\)</span>. Note first that
+<span class="math">\(W \subseteq W'\)</span> always holds, by <a href="Chapter01.html#vectorsinRn.prob.monotone">Problem 1.2</a> applied to
+the sets <span class="math">\(\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\} \subseteq
+\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k,\boldsymbol{w}\}\)</span>.
+</p><p>
+Suppose <span class="math">\(\boldsymbol{w} \in W\)</span>, say <span class="math">\(\boldsymbol{w}=\sum_{i=1}^{k} t_i\boldsymbol{v}_i\)</span>. Let
+<span class="math">\(\boldsymbol{u} \in W'\)</span> be arbitrary, say
+<span class="math">\(\boldsymbol{u}=\sum_{i=1}^{k} a_i\boldsymbol{v}_i + b\,\boldsymbol{w}\)</span>. Substituting the expression
+for <span class="math">\(\boldsymbol{w}\)</span> and regrouping,
+<div class="math">\[
+\boldsymbol{u}
+= \sum_{i=1}^{k} a_i\boldsymbol{v}_i + b\sum_{i=1}^{k} t_i\boldsymbol{v}_i
+= \sum_{i=1}^{k} (a_i + b\,t_i)\,\boldsymbol{v}_i \in W .
+\]</div>
+Hence <span class="math">\(W' \subseteq W\)</span>, and with the inclusion noted above, <span class="math">\(W'=W\)</span>.
+</p><p>
+Conversely, suppose <span class="math">\(W'=W\)</span>. Since <span class="math">\(\boldsymbol{w} \in W'\)</span>, taking the coefficient of
+<span class="math">\(\boldsymbol{w}\)</span> to be <span class="math">\(1\)</span> and the others <span class="math">\(0\)</span>, we get <span class="math">\(\boldsymbol{w} \in W\)</span>.
+
+</div>
+When <span class="math">\(\textrm{span}(S)=W\)</span> we say that <span class="math">\(S\)</span> <b>spans</b> <span class="math">\(W\)</span>. From <a href="Chapter01.html#vectorsinRn.ex.standard">Example 1.4</a>, we see that the set of standard unit vectors spans <span class="math">\(\mathbb{R}^n\)</span>.  It is important to note that this is not the only set that spans <span class="math">\(\mathbb{R}^n\)</span>. This raises the question of which sets span <span class="math">\(\mathbb{R}^n\)</span>. Another question is whether among them there are sets of smallest size. The second question can be worked out using <a href="Chapter01.html#vectorsinRn.thm.redundant">Theorem 1.3</a> by repeatedly removing those vectors lying in the span of the remaining ones, which leaves a set from which no further vector can be removed.  This is still an intuition that will be made more precise in <a href="Chapter01.html#vectorsinRn.sec.independence" class="internal-link">Section 1.3</a>, while the question of size is settled in <a href="Chapter03.html#vectorsinRn.sec.basis" class="internal-link">Section 3.1</a>.
+<h2 id="vectorsinRn.sec.independence">1.3 Linear Independence and Dependence (U3)</h2>
+<a href="Chapter01.html#vectorsinRn.thm.redundant">Theorem 1.3</a> showed that a vector lying in the span of the
+others may be removed from a set without changing its span. Such a
+vector carries no information. This section makes precise what it means for a
+set to contain no such vector, and shows that this is exactly the condition
+under which the coefficients in a linear combination are uniquely determined.
+</p><h3 id="vectorsinRn.subsec.defindependence">1.3.1 Definition and Basic Results</h3>
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span>. Clearly, the equation
+<div class="math">\[
+c_1\boldsymbol{v}_1 + c_2\boldsymbol{v}_2 + \cdots + c_k\boldsymbol{v}_k = \boldsymbol{0}
+\]</div>
+is satisfied by <span class="math">\(c_1=c_2=\cdots=c_k=0\)</span>. This choice of coefficients is called the <b>trivial solution</b> of this equation. The question is whether this equation admits a nontrivial solution for the given set of <span class="math">\(k\)</span> vectors.
+<div class="definition" id="vectorsinRn.def.independent">
+<div class="heading-container"><b class="heading">Definition 1.6 (Linear independence and dependence):</b></div>
+
+
+The vectors <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span> are said to be
+<b>linearly independent</b> if the only scalars <span class="math">\(c_1,\ldots,c_k \in \mathbb{R}\)</span>
+satisfying
+</p><div class="math numbered-math" id="vectorsinRn.homogeneous">\begin{eqnarray}
+c_1\boldsymbol{v}_1 + c_2\boldsymbol{v}_2 + \cdots + c_k\boldsymbol{v}_k = \boldsymbol{0}
+\end{eqnarray}<span class="eq-number">(1.1)</span></div><p>
+are <span class="math">\(c_1=c_2=\cdots=c_k=0\)</span>. If there exist scalars <span class="math">\(c_1,\ldots,c_k\)</span>, not all
+zero, for which this equation holds, the vectors are said to be
+<b>linearly dependent</b>.
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+We say that a set <span class="math">\(\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> is a
+<b>linearly independent set</b> or a <b>linearly dependent set</b> according as the vectors
+<span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> are so in the sense of the above definition.
+
+</div>
+In <a href="Chapter01.html#vectorsinRn.rem.system">Remark 1.3</a> we observed that determining whether a
+vector is a linear combination of given vectors reduces to examining whether a
+system of linear equations has a solution. Similarly, determining whether a set of vectors is independent or dependent also reduces to examining the solvability of a linear system with the right-hand side vector being the zero vector. Written out in components, <a href="#vectorsinRn.homogeneous">(1.1)</a> is such a system with <span class="math">\(n\)</span> equations in the <span class="math">\(k\)</span> unknowns <span class="math">\(c_1,\ldots,c_k\)</span>. Such a system is called <b>homogeneous</b>. A homogeneous system always has the trivial
+solution, and the vectors are dependent if and only if it possesses a nontrivial solution. 
+<div class="example" id="vectorsinRn.ex.eiindependent">
+<div class="heading-container"><b class="heading">Example 1.6 (The standard unit vectors are independent):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n\)</span> be the standard unit vectors of <span class="math">\(\mathbb{R}^n\)</span> from
+<a href="Chapter01.html#vectorsinRn.ex.standard">Example 1.4</a>. Suppose
+<div class="math">\[
+c_1\boldsymbol{e}_1 + c_2\boldsymbol{e}_2 + \cdots + c_n\boldsymbol{e}_n = \boldsymbol{0} .
+\]</div>
+The left-hand side is the vector <span class="math">\((c_1,c_2,\ldots,c_n)\)</span>, so the equation says
+<span class="math">\((c_1,\ldots,c_n)=(0,\ldots,0)\)</span>, that is, <span class="math">\(c_i=0\)</span> for every <span class="math">\(i\)</span>. Hence
+<span class="math">\(\boldsymbol{e}_1,\ldots,\boldsymbol{e}_n\)</span> are linearly independent.
+
+</div><div class="example" id="vectorsinRn.ex.depindep">
+<div class="heading-container"><b class="heading">Example 1.7 (A dependent set and an independent set in <span class="math">\(\mathbb{R}^3\)</span>):</b></div>
+
+
+Consider first the vectors
+<div class="math">\[
+\boldsymbol{v}_1=(1,1,0), \qquad \boldsymbol{v}_2=(0,1,1), \qquad \boldsymbol{v}_3=(1,0,-1).
+\]</div>
+The equation <span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2+c_3\boldsymbol{v}_3=\boldsymbol{0}\)</span> can be written component wise as
+<div class="math">\[
+c_1+c_3=0, \qquad c_1+c_2=0, \qquad c_2-c_3=0 .
+\]</div>
+The first equation gives <span class="math">\(c_1=-c_3\)</span> and the second then gives <span class="math">\(c_2=c_3\)</span>, and
+these values satisfy the third equation for every <span class="math">\(c_3\)</span>. Taking <span class="math">\(c_3=1\)</span> gives
+the nontrivial solution <span class="math">\(c_1=-1\)</span>, <span class="math">\(c_2=1\)</span>, <span class="math">\(c_3=1\)</span>, that is,
+<div class="math">\[
+-\boldsymbol{v}_1 + \boldsymbol{v}_2 + \boldsymbol{v}_3 = \boldsymbol{0} .
+\]</div>
+The three vectors are therefore linearly dependent. 
+</p><p>
+Rearranging the above relation gives <span class="math">\(\boldsymbol{v}_3=\boldsymbol{v}_1-\boldsymbol{v}_2\)</span>. Therefore, <span class="math">\(\boldsymbol{v}_3\)</span> is a linear combination of <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span>. From  <a href="Chapter01.html#vectorsinRn.thm.redundant">Theorem 1.3</a>, we see that <span class="math">\(\boldsymbol{v}_3\)</span> may be removed without changing the span of the set <span class="math">\(\{\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3\}\)</span>. In other words, we have
+<span class="math">\(\textrm{span}\{\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3\} = \textrm{span}\{\boldsymbol{v}_1, \boldsymbol{v}_2\},\)</span> and we have
+<div class="math">\[
+\textrm{span}\{\boldsymbol{v}_1, \boldsymbol{v}_2, \boldsymbol{v}_3\} = 
+\{(x,y,z) \in \mathbb{R}^3 : z=y-x\},\]</div>
+which is a plane passing through the origin in <span class="math">\(\mathbb{R}^3.\)</span>  This is an example where a set of three vectors does not span <span class="math">\(\mathbb{R}^3\)</span>.
+</p><p>
+Now replace <span class="math">\(\boldsymbol{v}_3\)</span> by <span class="math">\(\boldsymbol{u}=(1,0,1)\)</span> and consider
+<div class="math">\[
+\boldsymbol{v}_1=(1,1,0), \qquad \boldsymbol{v}_2=(0,1,1), \qquad \boldsymbol{u}=(1,0,1).
+\]</div>
+Here <span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2+c_3\boldsymbol{u}=\boldsymbol{0}\)</span> reads
+<div class="math">\[
+c_1+c_3=0, \qquad c_1+c_2=0, \qquad c_2+c_3=0 .
+\]</div>
+As before <span class="math">\(c_1=-c_3\)</span> and <span class="math">\(c_2=-c_1=c_3\)</span>, but the third equation now gives
+<span class="math">\(c_3+c_3=2c_3=0\)</span>, so <span class="math">\(c_3=0\)</span> and hence <span class="math">\(c_1=c_2=0\)</span>. Only the trivial solution
+exists, and therefore, these three vectors are linearly independent.
+</p><p>
+In this case the span is all of <span class="math">\(\mathbb{R}^3\)</span>. Indeed, for a given
+<span class="math">\((x,y,z) \in \mathbb{R}^3\)</span> the equation
+<span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2+c_3\boldsymbol{u}=(x,y,z)\)</span> reads
+<div class="math">\[
+c_1+c_3=x, \qquad c_1+c_2=y, \qquad c_2+c_3=z ,
+\]</div>
+and adding the first and third equations, and subtracting the second gives
+<span class="math">\(2c_3=x-y+z\)</span>. Hence
+<div class="math">\[
+c_1=\frac{x+y-z}{2}, \qquad
+c_2=\frac{-x+y+z}{2}, \qquad
+c_3=\frac{x-y+z}{2},
+\]</div>
+and these values satisfy all three equations. Thus every vector of <span class="math">\(\mathbb{R}^3\)</span> is a
+linear combination of <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{u}\)</span>, that is,
+<div class="math">\[
+\textrm{span}\{\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{u}\} = \mathbb{R}^3 .
+\]</div>
+
+</div>
+In the first part of the above example, the dependence of the three
+vectors came with a redundancy, where <span class="math">\(\boldsymbol{v}_3\)</span> was a linear combination of the
+other two. The following theorem provides an equivalent condition for linear dependence of vectors.
+<div class="theorem" id="vectorsinRn.thm.dependenceredundancy">
+<div class="heading-container"><b class="heading">Theorem 1.4 (Dependence and redundancy):</b></div>
+
+
+Let <span class="math">\(k \geq 2\)</span> and let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span>. The vectors are
+linearly dependent if and only if at least one of them is a linear combination
+of the remaining <span class="math">\(k-1\)</span> vectors.
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Suppose the vectors are linearly dependent. Then there are scalars
+<span class="math">\(c_1,\ldots,c_k\)</span>, not all zero, with
+<div class="math">\[
+c_1\boldsymbol{v}_1 + \cdots + c_k\boldsymbol{v}_k = \boldsymbol{0} .
+\]</div>
+Choose an index <span class="math">\(j\)</span> with <span class="math">\(c_j \neq 0\)</span>. Moving the <span class="math">\(j\)</span>th term to the other side
+and dividing by <span class="math">\(c_j\)</span>, which is permitted because <span class="math">\(c_j \neq 0\)</span>, gives
+<div class="math">\[
+\boldsymbol{v}_j = -\frac{1}{c_j}\sum_{i \neq j} c_i\boldsymbol{v}_i
+= \sum_{i \neq j}\left(-\frac{c_i}{c_j}\right)\boldsymbol{v}_i ,
+\]</div>
+so <span class="math">\(\boldsymbol{v}_j\)</span> is a linear combination of the others.
+</p><p>
+Conversely, suppose some <span class="math">\(\boldsymbol{v}_j\)</span> is a linear combination of the remaining
+vectors, say
+<div class="math">\[
+\boldsymbol{v}_j = \sum_{i \neq j} t_i\boldsymbol{v}_i .
+\]</div>
+Bringing <span class="math">\(\boldsymbol{v}_j\)</span> to the right-hand side gives
+<div class="math">\[
+\sum_{i \neq j} t_i\boldsymbol{v}_i + (-1)\,\boldsymbol{v}_j = \boldsymbol{0} ,
+\]</div>
+which is a linear dependence relation, since the coefficient of <span class="math">\(\boldsymbol{v}_j\)</span> is
+<span class="math">\(-1\)</span> and is therefore not zero. Hence the vectors are linearly dependent.
+
+</div><p>
+Combining the above theorem with <a href="Chapter01.html#vectorsinRn.thm.redundant">Theorem 1.3</a> shows that if <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> are linearly dependent, then at least one of them may be deleted without changing the span. It is important to note that an independent set admits no such deletion.
+</p><p>
+The following proposition lists some important properties that are used often.
+<div class="proposition" id="vectorsinRn.prop.firstprops">
+<div class="heading-container"><b class="heading">Proposition 1.3:</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span>.
+<ol class="latex-enumerate"><li>If <span class="math">\(\boldsymbol{v}_i=\boldsymbol{0}\)</span> for some <span class="math">\(i\)</span>, then
+          <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> are linearly dependent.
+    </li><li>A single vector <span class="math">\(\boldsymbol{v} \in \mathbb{R}^n\)</span> is linearly independent if and only if
+          <span class="math">\(\boldsymbol{v} \neq \boldsymbol{0}\)</span>.
+    </li><li>If two of the vectors are equal, then
+          <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span> are linearly dependent.
+</li></ol>
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+(1) Suppose <span class="math">\(\boldsymbol{v}_i=\boldsymbol{0}\)</span>. Take <span class="math">\(c_i=1\)</span> and <span class="math">\(c_j=0\)</span> for <span class="math">\(j \neq i\)</span>. Then
+<div class="math">\[
+c_1\boldsymbol{v}_1+\cdots+c_k\boldsymbol{v}_k = 1\cdot\boldsymbol{0} = \boldsymbol{0} ,
+\]</div>
+and the coefficients are not all zero. Hence the vectors are dependent.
+</p><p>
+(2) If <span class="math">\(\boldsymbol{v}=\boldsymbol{0}\)</span> then <span class="math">\(1\cdot\boldsymbol{v}=\boldsymbol{0}\)</span> is a nontrivial
+relation, so <span class="math">\(\boldsymbol{v}\)</span> is dependent. If <span class="math">\(\boldsymbol{v} \neq \boldsymbol{0}\)</span> and
+<span class="math">\(c\,\boldsymbol{v}=\boldsymbol{0}\)</span>, then <span class="math">\(c=0\)</span> by
+<a href="Chapter01.html#vectorsinRn.prop.zero">Proposition 1.1</a>, so only the trivial solution occurs and
+<span class="math">\(\boldsymbol{v}\)</span> is independent.
+</p><p>
+(3) Suppose <span class="math">\(\boldsymbol{v}_i=\boldsymbol{v}_j\)</span> with <span class="math">\(i \neq j\)</span>. Take <span class="math">\(c_i=1\)</span>, <span class="math">\(c_j=-1\)</span> and
+all other coefficients zero. Then the linear combination is
+<span class="math">\(\boldsymbol{v}_i-\boldsymbol{v}_j=\boldsymbol{0}\)</span>, and the coefficients are not all zero.
+
+</div><p>
+The case of two vectors is worth stating separately, and its proof is left as an exercise for the reader.
+</p><div class="problem" id="vectorsinRn.prob.twoindep">
+<div class="heading-container"><b class="heading">Problem 1.4:</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2 \in \mathbb{R}^n\)</span>. Prove that <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> are
+linearly independent if and only if neither is a scalar multiple of the other.
+
+</div><p>
+Geometrically, then, two vectors of <span class="math">\(\mathbb{R}^2\)</span> or <span class="math">\(\mathbb{R}^3\)</span> are dependent exactly when
+they lie on a common line through the origin, which is the situation described
+at the end of <a href="Chapter01.html#vectorsinRn.ex.geometry">Example 1.5</a>. In <span class="math">\(\mathbb{R}^2\)</span> this can be tested by a
+single number formed from the four components.
+</p><div class="proposition" id="vectorsinRn.prop.twoindepR2">
+<div class="heading-container"><b class="heading">Proposition 1.4 (Two vectors in <span class="math">\(\mathbb{R}^2\)</span>):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1=(a,c)\)</span> and <span class="math">\(\boldsymbol{v}_2=(b,d)\)</span> in <span class="math">\(\mathbb{R}^2\)</span>. Then <span class="math">\(\boldsymbol{v}_1\)</span> and
+<span class="math">\(\boldsymbol{v}_2\)</span> are linearly independent if and only if <span class="math">\(ad-bc \neq 0\)</span>.
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Suppose first that <span class="math">\(ad-bc=0\)</span>. We claim that <span class="math">\(\boldsymbol{v}_1\)</span> and
+<span class="math">\(\boldsymbol{v}_2\)</span> are linearly dependent.
+</p><p>
+Let <span class="math">\(a\ne 0\)</span>.  If <span class="math">\(b=0\)</span>, then <span class="math">\(d=0\)</span> and therefore <span class="math">\(\boldsymbol{v}_2=\boldsymbol{0}\)</span>. Hence, dependence follows from part~(1) of <a href="Chapter01.html#vectorsinRn.prop.firstprops">Proposition 1.3</a>. On the other hand, if <span class="math">\(b\ne 0\)</span>, then take <span class="math">\(c_1=-b\)</span> and <span class="math">\(c_2=a\)</span>, which are not both zero.  We have
+<div class="math">\[
+c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2
+= \bigl(a(-b)+b\,a,\; c(-b)+d\,a\bigr)
+= (0,\, ad-bc) = \boldsymbol{0} .
+\]</div>
+Let <span class="math">\(a=0\)</span>.  If <span class="math">\(b\ne 0\)</span>, then <span class="math">\(c=0\)</span> and therefore <span class="math">\(\boldsymbol{v}_1=\boldsymbol{0}\)</span>. Hence, dependence follows from part~(1) of <a href="Chapter01.html#vectorsinRn.prop.firstprops">Proposition 1.3</a>. Suppose instead that <span class="math">\(b=0\)</span>. If <span class="math">\(c\)</span> and <span class="math">\(d\)</span> are both zero, then <span class="math">\(\boldsymbol{v}_1=\boldsymbol{v}_2=\boldsymbol{0}\)</span> and the same part applies. Otherwise, take <span class="math">\(c_1=-d\)</span> and <span class="math">\(c_2=c\)</span>, which are not both zero. We have
+<div class="math">\[
+c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2
+= \bigl(a(-d)+b\,c,\; c(-d)+c\,d\bigr)
+= (-ad+bc, 0) = \boldsymbol{0} .
+\]</div>
+In each of the cases discussed above, the vectors are linearly dependent.
+</p><p>
+Suppose now that <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> are dependent, and let
+<span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2=\boldsymbol{0}\)</span> with <span class="math">\(c_1,c_2\)</span> not both zero. Componentwise
+this reads
+<div class="math">\[
+a\,c_1 + b\,c_2 = 0, \qquad c\,c_1 + d\,c_2 = 0 .
+\]</div>
+Multiplying the first equation by <span class="math">\(d\)</span>, the second by <span class="math">\(b\)</span>, and subtracting gives
+<span class="math">\((ad-bc)\,c_1=0\)</span>; multiplying the second by <span class="math">\(a\)</span>, the first by <span class="math">\(c\)</span>, and
+subtracting gives <span class="math">\((ad-bc)\,c_2=0\)</span>. Since <span class="math">\(c_1\)</span> and <span class="math">\(c_2\)</span> are not both zero, at
+least one of these equations implies <span class="math">\(ad-bc=0\)</span>.
+</p><p>
+Thus, we have proved that <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> are
+dependent if and only if <span class="math">\(ad-bc=0\)</span>, which is equivalent to the statement of the
+proposition.
+
+</div><div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+The condition <span class="math">\(ad-bc \neq 0\)</span> also determines whether <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> span <span class="math">\(\mathbb{R}^2\)</span>, as is shown in
+<a href="Chapter03.html#vectorsinRn.sec.basis" class="internal-link">Section 3.1</a>.
+</p><p>
+Recall that <span class="math">\(ad-bc\)</span> is the determinant of the matrix
+<div class="math">\[\begin{bmatrix} a & b \\ c & d \end{bmatrix}\]</div> whose columns are <span class="math">\(\boldsymbol{v}_1\)</span>
+and <span class="math">\(\boldsymbol{v}_2\)</span>. Determinants are studied in
+<a href="Chapter04.html#determinants.ch">Chapter 4</a>, where the criterion above is extended to <span class="math">\(n\)</span>
+vectors in <span class="math">\(\mathbb{R}^n\)</span>. 
+
+</div>
+<div class="remark">
+<div class="heading-container"><b class="heading">Remark 1.4:</b></div>
+
+It is important to keep in mind that two linearly independent vectors in <span class="math">\(\mathbb{R}^2\)</span> span <span class="math">\(\mathbb{R}^2\)</span>, whereas two linearly independent vectors in <span class="math">\(\mathbb{R}^3\)</span> will not span <span class="math">\(\mathbb{R}^3\)</span>. However, three linearly independent vectors in <span class="math">\(\mathbb{R}^3\)</span> span <span class="math">\(\mathbb{R}^3\)</span>. Spanning, on the other hand, does not require independence. That is, three vectors in <span class="math">\(\mathbb{R}^2\)</span> may span <span class="math">\(\mathbb{R}^2\)</span> without being independent, in which case one of them lies in the span of the other two, by
+<a href="Chapter01.html#vectorsinRn.thm.dependenceredundancy">Theorem 1.4</a>. In fact, any three vectors in <span class="math">\(\mathbb{R}^2\)</span> are dependent, as shown in <a href="Chapter01.html#vectorsinRn.prop.threeinR2">Proposition 1.5</a>. We discuss these in detail in <a href="Chapter03.html#vectorsinRn.sec.basis" class="internal-link">Section 3.1</a>.
+
+</div>
+The following proposition restricts the number of vectors in a linearly independent set in <span class="math">\(\mathbb{R}^2\)</span>.
+<div class="proposition" id="vectorsinRn.prop.threeinR2">
+<div class="heading-container"><b class="heading">Proposition 1.5 (Three vectors in <span class="math">\(\mathbb{R}^2\)</span>):</b></div>
+
+
+Any three vectors in <span class="math">\(\mathbb{R}^2\)</span> are linearly dependent.
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Let <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3 \in \mathbb{R}^2\)</span>. There are two cases.
+</p><p>
+If <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> are linearly dependent, then there are scalars
+<span class="math">\(c_1,c_2\)</span>, not both zero, with <span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2=\boldsymbol{0}\)</span>. Taking
+<span class="math">\(c_3=0\)</span> gives <span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2+c_3\boldsymbol{v}_3=\boldsymbol{0}\)</span> with the
+coefficients not all zero, so the three vectors are dependent.
+</p><p>
+If <span class="math">\(\boldsymbol{v}_1\)</span> and <span class="math">\(\boldsymbol{v}_2\)</span> are linearly independent, write
+<span class="math">\(\boldsymbol{v}_1=(a,c)\)</span>, <span class="math">\(\boldsymbol{v}_2=(b,d)\)</span> and <span class="math">\(\boldsymbol{v}_3=(e,f)\)</span>. By
+<a href="Chapter01.html#vectorsinRn.prop.twoindepR2">Proposition 1.4</a> we have <span class="math">\(ad-bc \neq 0\)</span>, so the scalars
+<div class="math">\[
+c_1 = \frac{ed-bf}{ad-bc}, \qquad c_2 = \frac{af-ec}{ad-bc}
+\]</div>
+are defined. The first component of <span class="math">\(c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2\)</span> is
+<div class="math">\[
+\frac{a(ed-bf)+b(af-ec)}{ad-bc} = \frac{e(ad-bc)}{ad-bc} = e ,
+\]</div>
+and the second is <span class="math">\(f\)</span> by a similar computation. Hence
+<span class="math">\(\boldsymbol{v}_3=c_1\boldsymbol{v}_1+c_2\boldsymbol{v}_2\)</span> is a linear combination of <span class="math">\(\boldsymbol{v}_1\)</span>
+and <span class="math">\(\boldsymbol{v}_2\)</span>, and the three vectors are dependent
+by <a href="Chapter01.html#vectorsinRn.thm.dependenceredundancy">Theorem 1.4</a>.
+
+</div><div class="problem" id="vectorsinRn.prob.subsetindep">
+<div class="heading-container"><b class="heading">Problem 1.5:</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span> be linearly independent. Prove that
+any subset of <span class="math">\(\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> is linearly independent.
+Equivalently, if some subset is linearly dependent then so is the whole set.
+
+</div><h3 id="vectorsinRn.subsec.uniqueness">1.3.2 Independence and Uniqueness of
+Coefficients</h3>
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span> and let
+<span class="math">\(W=\textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span>. By <a href="Chapter01.html#vectorsinRn.def.span">Definition 1.5</a>, every
+vector of <span class="math">\(W\)</span> is a linear combination of <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span>, so
+coefficients expressing it always exist. The following theorem shows that these
+coefficients are uniquely determined precisely when the vectors are linearly
+independent.
+<div class="theorem" id="vectorsinRn.thm.uniqueness">
+<div class="heading-container"><b class="heading">Theorem 1.5 (Uniqueness of coefficients):</b></div>
+
+
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k \in \mathbb{R}^n\)</span>. The vectors are linearly independent if and only if for every <span class="math">\(\boldsymbol{w} \in \textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> there exist unique scalars <span class="math">\(c_1,\ldots,c_k\)</span> such that
+<div class="math">\[
+\boldsymbol{w} = c_1\boldsymbol{v}_1 + c_2\boldsymbol{v}_2 + \cdots + c_k\boldsymbol{v}_k.
+\]</div>
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Suppose first that the vectors are independent, and let
+<span class="math">\(\boldsymbol{w} \in \textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> admit two expressions
+<div class="math">\[
+\boldsymbol{w} = \sum_{i=1}^{k} c_i\boldsymbol{v}_i
+\qquad\text{and}\qquad
+\boldsymbol{w} = \sum_{i=1}^{k} d_i\boldsymbol{v}_i .
+\]</div>
+Subtracting the second from the first gives
+<div class="math">\[
+\boldsymbol{0} = \sum_{i=1}^{k} (c_i-d_i)\,\boldsymbol{v}_i ,
+\]</div>
+which is a relation of the form <a href="#vectorsinRn.homogeneous">(1.1)</a>. By the definition of independence, every coefficient vanishes and so we have <span class="math">\(c_i-d_i=0\)</span>, that is, <span class="math">\(c_i=d_i\)</span>,
+for every <span class="math">\(i\)</span>. The two representations are therefore the same.
+</p><p>
+Conversely, suppose every vector of the span has exactly one representation. Taking all the coefficients to be zero shows that <span class="math">\(\boldsymbol{0}\)</span> lies in the span, and we have
+<div class="math">\[
+\boldsymbol{0} = 0\,\boldsymbol{v}_1 + 0\,\boldsymbol{v}_2 + \cdots + 0\,\boldsymbol{v}_k .
+\]</div>
+By hypothesis, this is its only representation, and therefore
+<span class="math">\(c_1\boldsymbol{v}_1+\cdots+c_k\boldsymbol{v}_k=\boldsymbol{0}\)</span> implies <span class="math">\(c_1=\cdots=c_k=0\)</span>, which shows that the vectors are linearly independent.
+
+</div>
+The uniqueness established above gives linearly independent sets a fundamental role in the theory. Such a set is called a <b>basis</b> of its span, and bases are studied in detail in <a href="Chapter03.html#vectorsinRn.sec.basis" class="internal-link">Section 3.1</a>.
+<h2 id="vectorsinRn.sec.subspaces">1.4 Vector Subspaces of <span class="math">\(\mathbb{R}^n\)</span> (U4)</h2>
+The three properties of a span stated in <a href="Chapter01.html#vectorsinRn.thm.spanclosed">Theorem 1.2</a> are possessed by many subsets of <span class="math">\(\mathbb{R}^n\)</span>. Such subsets are called <b>vector subspaces</b> of <span class="math">\(\mathbb{R}^n\)</span>. In this section, we formally define vector subspaces and establish some of their basic properties. It is proved in <a href="Chapter03.html#vectorsinRn.sec.basis" class="internal-link">Section 3.1</a> that every vector subspace of <span class="math">\(\mathbb{R}^n\)</span> has a basis (that is, it can be written as the span of a finite set of linearly independent vectors).
+<h3 id="vectorsinRn.subsec.subspacedef">1.4.1 Definition and Examples</h3>
+Throughout this section <span class="math">\(W\)</span> denotes a subset of <span class="math">\(\mathbb{R}^n\)</span>.
+</p><div class="definition" id="vectorsinRn.def.subspace">
+<div class="heading-container"><b class="heading">Definition 1.7 (Subspace):</b></div>
+
+
+A subset <span class="math">\(W \subseteq \mathbb{R}^n\)</span> is called a <b>vector subspace</b> of <span class="math">\(\mathbb{R}^n\)</span>, or
+simply a <b>subspace</b>, if
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{0} \in W\)</span>;
+    </li><li><span class="math">\(\boldsymbol{x}+\boldsymbol{y} \in W\)</span> whenever <span class="math">\(\boldsymbol{x} \in W\)</span> and
+          <span class="math">\(\boldsymbol{y} \in W\)</span>;
+    </li><li><span class="math">\(c\,\boldsymbol{x} \in W\)</span> whenever <span class="math">\(\boldsymbol{x} \in W\)</span> and <span class="math">\(c \in \mathbb{R}\)</span>.
+</li></ol>
+Conditions (2) and (3) are expressed by saying that <span class="math">\(W\)</span> is <b>closed</b> under
+addition and under scalar multiplication.
+
+</div><div class="remark" id="vectorsinRn.rem.subspacetest">
+<div class="heading-container"><b class="heading">Remark 1.5:</b></div>
+
+
+Condition (1) may be replaced by the weaker requirement that <span class="math">\(W\)</span> be nonempty. Indeed, if <span class="math">\(W\)</span> is nonempty, choose any <span class="math">\(\boldsymbol{x} \in W\)</span>. By condition (3) above and <a href="Chapter01.html#vectorsinRn.prop.zero">Proposition 1.1</a>, we have <span class="math">\(\boldsymbol{0} = 0\,\boldsymbol{x} \in W\)</span>. 
+</p><p>
+Requiring <span class="math">\(\boldsymbol{0} \in W\)</span> rather than merely <span class="math">\(W \neq \emptyset\)</span> is the more convenient form in practice, since it is easy to check and is the condition that fails most often. If a subset of <span class="math">\(\mathbb{R}^n\)</span> does not contain the origin, it is
+not a subspace and no further verification is needed.
+
+</div><div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+Conditions (2) and (3) may be summarised as `every linear combination of vectors of <span class="math">\(W\)</span> must again lie in <span class="math">\(W\)</span>'. 
+
+</div>
+<div class="example" id="vectorsinRn.ex.trivialsub">
+<div class="heading-container"><b class="heading">Example 1.8 (The trivial subspaces):</b></div>
+
+
+The set <span class="math">\(\{\boldsymbol{0}\}\)</span> is a subspace of <span class="math">\(\mathbb{R}^n\)</span>: it contains <span class="math">\(\boldsymbol{0}\)</span>, and
+<span class="math">\(\boldsymbol{0}+\boldsymbol{0}=\boldsymbol{0}\)</span> and <span class="math">\(c\,\boldsymbol{0}=\boldsymbol{0}\)</span> for every <span class="math">\(c\in\mathbb{R}\)</span> by
+<a href="Chapter01.html#vectorsinRn.prop.zero">Proposition 1.1</a>. It is the smallest subspace of <span class="math">\(\mathbb{R}^n\)</span>, since
+every subspace contains <span class="math">\(\boldsymbol{0}\)</span>.
+</p><p>
+The set <span class="math">\(\mathbb{R}^n\)</span> itself is a subspace of <span class="math">\(\mathbb{R}^n\)</span>, and is the largest. 
+</p><p>
+These two are called the <b>trivial subspaces</b>. A subspace <span class="math">\(W\)</span> with <span class="math">\(W \neq \mathbb{R}^n\)</span> is called <b>proper</b>.
+
+</div><div class="example" id="vectorsinRn.ex.notsubspaces">
+<div class="heading-container"><b class="heading">Example 1.9 (Three subsets of <span class="math">\(\mathbb{R}^3\)</span> that are not subspaces):</b></div>
+
+
+In each of the following, at least one condition of <a href="Chapter01.html#vectorsinRn.def.subspace">Definition 1.7</a> fails. The three cases illustrate the failure of conditions (1), (3) and (2), respectively.
+</p><p>
+(i) Let <span class="math">\(W=\{(x,y,z)\in\mathbb{R}^3 : x+2y-z=1\}\)</span>. Then <span class="math">\(\boldsymbol{0}=(0,0,0)\)</span> does not
+satisfy the equation, since <span class="math">\(0+2\times 0-0=0 \neq 1\)</span>. Condition (1) fails and <span class="math">\(W\)</span> is
+not a subspace. Geometrically <span class="math">\(W\)</span> is a plane that does not contain the origin.
+</p><p>
+(ii) Let <span class="math">\(W=\{(x,y,z)\in\mathbb{R}^3 : x \geq 0\}\)</span>. Here <span class="math">\(\boldsymbol{0} \in W\)</span>, and the sum
+of two vectors with nonnegative first component again has nonnegative first
+component, so (2) holds. But <span class="math">\(\boldsymbol{u}=(1,0,0) \in W\)</span> while
+<span class="math">\((-1)\boldsymbol{u}=(-1,0,0) \notin W\)</span>. Condition (3) fails.
+</p><p>
+(iii) Let <span class="math">\(W=\{(x,y,z)\in\mathbb{R}^3 : xy=0\}\)</span>, the union of two coordinate planes.
+Then <span class="math">\(\boldsymbol{0} \in W\)</span>, and <span class="math">\(c\,(x,y,z)=(cx,cy,cz)\)</span> satisfies
+<span class="math">\((cx)(cy)=c^2xy=0\)</span>, so (3) holds. But <span class="math">\((1,0,0)\)</span> and <span class="math">\((0,1,0)\)</span> both lie in <span class="math">\(W\)</span>
+while their sum <span class="math">\((1,1,0)\)</span> does not, since <span class="math">\(1 \cdot 1 = 1 \neq 0\)</span>. Condition (2)
+fails.
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+Conditions (2) and (3) are independent of each other in the sense that neither implies the other. For instance, part (ii) exhibits a set closed under addition but not under scalar multiplication, and part (iii) gives a set that is closed under scalar multiplication but not under addition. Therefore, both conditions must be checked.
+
+</div>
+Common examples of subspaces include the solution sets of homogeneous systems of linear equations.  Such systems are studied in detail in <a href="Chapter02.html#systemlinearequations.ch">Chapter 2</a>. 
+<div class="theorem" id="vectorsinRn.thm.homogeneoussubspace">
+<div class="heading-container"><b class="heading">Theorem 1.6 (Solution set of a homogeneous system):</b></div>
+
+
+Let <span class="math">\(a_{ij} \in \mathbb{R}\)</span> for <span class="math">\(i=1,\ldots,m\)</span> and <span class="math">\(j=1,\ldots,n\)</span>. The set <span class="math">\(W\)</span> of all
+<span class="math">\(\boldsymbol{x}=(x_1,\ldots,x_n) \in \mathbb{R}^n\)</span> satisfying the homogeneous system
+<div class="math">\[
+\begin{array}{ccccccc}
+a_{11}x_1 & + & \cdots & + & a_{1n}x_n & = & 0 \\
+\vdots    &   &        &   & \vdots    &   & \vdots \\
+a_{m1}x_1 & + & \cdots & + & a_{mn}x_n & = & 0
+\end{array}
+\]</div>
+is a subspace of <span class="math">\(\mathbb{R}^n\)</span>.
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Write <span class="math">\(L_i(\boldsymbol{x}) = a_{i1}x_1+\cdots+a_{in}x_n\)</span> for the left-hand side of the
+<span class="math">\(i\)</span>th equation, so that <span class="math">\(W=\{\boldsymbol{x}\in\mathbb{R}^n : L_i(\boldsymbol{x})=0
+\text{ for } i=1,\ldots,m\}\)</span>.
+</p><p>
+Taking <span class="math">\(\boldsymbol{x}=\boldsymbol{0}\)</span> gives <span class="math">\(L_i(\boldsymbol{0})=0\)</span> for every <span class="math">\(i\)</span>, so
+<span class="math">\(\boldsymbol{0} \in W\)</span>.
+</p><p>
+Let <span class="math">\(\boldsymbol{x},\boldsymbol{y} \in W\)</span> and <span class="math">\(c \in \mathbb{R}\)</span>. The <span class="math">\(j\)</span>th component of
+<span class="math">\(\boldsymbol{x}+\boldsymbol{y}\)</span> is <span class="math">\(x_j+y_j\)</span>, so
+<div class="math">\[
+L_i(\boldsymbol{x}+\boldsymbol{y})
+= \sum_{j=1}^{n} a_{ij}(x_j+y_j)
+= \sum_{j=1}^{n} a_{ij}x_j + \sum_{j=1}^{n} a_{ij}y_j
+= L_i(\boldsymbol{x}) + L_i(\boldsymbol{y}) = 0+0 = 0
+\]</div>
+for every <span class="math">\(i\)</span>, so <span class="math">\(\boldsymbol{x}+\boldsymbol{y} \in W\)</span>. Similarly
+<div class="math">\[
+L_i(c\,\boldsymbol{x}) = \sum_{j=1}^{n} a_{ij}(c\,x_j)
+= c\sum_{j=1}^{n} a_{ij}x_j = c\,L_i(\boldsymbol{x}) = c \cdot 0 = 0
+\]</div>
+for every <span class="math">\(i\)</span>, so <span class="math">\(c\,\boldsymbol{x} \in W\)</span>. Hence <span class="math">\(W\)</span> is a subspace.
+
+</div><div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+If some right-hand side is nonzero, the solution set does not contain <span class="math">\(\boldsymbol{0}\)</span> and hence is not a subspace; part (i) of <a href="Chapter01.html#vectorsinRn.ex.notsubspaces">Example 1.9</a> is the case <span class="math">\(m=1\)</span>, <span class="math">\(n=3\)</span>.
+
+</div>
+New subspaces can be obtained from given ones.
+<div class="theorem" id="vectorsinRn.thm.intersection">
+<div class="heading-container"><b class="heading">Theorem 1.7 (Intersection of subspaces):</b></div>
+
+
+Let <span class="math">\(W_1\)</span> and <span class="math">\(W_2\)</span> be subspaces of <span class="math">\(\mathbb{R}^n\)</span>. Then <span class="math">\(W_1 \cap W_2\)</span> is a subspace
+of <span class="math">\(\mathbb{R}^n\)</span>.
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Since <span class="math">\(\boldsymbol{0} \in W_1\)</span> and <span class="math">\(\boldsymbol{0} \in W_2\)</span>, we have
+<span class="math">\(\boldsymbol{0} \in W_1 \cap W_2\)</span>.
+</p><p>
+Let <span class="math">\(\boldsymbol{x},\boldsymbol{y} \in W_1 \cap W_2\)</span> and <span class="math">\(c \in \mathbb{R}\)</span>. 
+</p><p>
+Since <span class="math">\(\boldsymbol{x}, \boldsymbol{y} \in W_1\)</span>, we have <span class="math">\(\boldsymbol{x}+\boldsymbol{y} \in W_1\)</span> and
+<span class="math">\(c\,\boldsymbol{x} \in W_1\)</span>. 
+</p><p>
+The same argument in <span class="math">\(W_2\)</span> gives <span class="math">\(\boldsymbol{x}+\boldsymbol{y} \in W_2\)</span> and <span class="math">\(c\,\boldsymbol{x} \in W_2\)</span>. 
+</p><p>
+Hence both vectors lie in the intersection, which is therefore a subspace.
+
+</div>
+The same argument applies, with only notational changes, to the intersection of any finite
+number of subspaces, and this is left as an exercise for the reader.
+The corresponding statement for unions is false, as the next problem shows.
+<div class="problem" id="vectorsinRn.prob.union">
+<div class="heading-container"><b class="heading">Problem 1.6:</b></div>
+
+
+Show that the union of two subspaces of <span class="math">\(\mathbb{R}^2\)</span> need not be a subspace of
+<span class="math">\(\mathbb{R}^2\)</span>.
+
+</div><p>
+We observe in the above problem that the union fails to be a subspace because the sum of a vector of <span class="math">\(W_1\)</span> and a vector of <span class="math">\(W_2\)</span> need not lie in the union. The set of all such sums is considered in
+the next problem.
+<div class="problem" id="vectorsinRn.prob.sum">
+<div class="heading-container"><b class="heading">Problem 1.7:</b></div>
+
+
+Let <span class="math">\(W_1\)</span> and <span class="math">\(W_2\)</span> be subspaces of <span class="math">\(\mathbb{R}^n\)</span> and define their <b>sum</b> by
+<div class="math">\[
+W_1+W_2 = \{\,\boldsymbol{u}+\boldsymbol{w} \;:\; \boldsymbol{u} \in W_1,\ \boldsymbol{w} \in W_2 \,\}.
+\]</div>
+Prove that <span class="math">\(W_1+W_2\)</span> is a subspace of <span class="math">\(\mathbb{R}^n\)</span>, and that it contains
+<span class="math">\(W_1 \cup W_2\)</span>.
+
+</div><h3 id="vectorsinRn.subsec.spansubspace">1.4.2 Spans and Subspaces</h3>
+By <a href="Chapter01.html#vectorsinRn.thm.spanclosed">Theorem 1.2</a> and <a href="Chapter01.html#vectorsinRn.def.subspace">Definition 1.7</a>, we see that the span of a finite set <span class="math">\(S\)</span> of vectors in <span class="math">\(\mathbb{R}^n\)</span> is a subspace of <span class="math">\(\mathbb{R}^n\)</span>, and <span class="math">\(S \subseteq \textrm{span}(S)\)</span> as observed after <a href="Chapter01.html#vectorsinRn.def.span">Definition 1.5</a>.  The following theorem extends this inclusion.
+<div class="theorem" id="vectorsinRn.thm.smallest">
+<div class="heading-container"><b class="heading">Theorem 1.8 (Minimality of the span):</b></div>
+
+
+Let <span class="math">\(S=\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span> be a finite set of vectors in <span class="math">\(\mathbb{R}^n\)</span> and
+let <span class="math">\(W\)</span> be a subspace of <span class="math">\(\mathbb{R}^n\)</span> with <span class="math">\(S \subseteq W\)</span>. Then
+<span class="math">\(\textrm{span}(S) \subseteq W\)</span>.
+
+</div>
+<div class="proofs">
+<div class="heading-container"><b class="heading">Proof:</b></div>
+
+Let <span class="math">\(\boldsymbol{u} \in \textrm{span}(S)\)</span>, say <span class="math">\(\boldsymbol{u}=\sum_{i=1}^{k} c_i\boldsymbol{v}_i\)</span>. Each
+<span class="math">\(\boldsymbol{v}_i\)</span> lies in <span class="math">\(S\)</span> and hence in <span class="math">\(W\)</span>, so <span class="math">\(c_i\boldsymbol{v}_i \in W\)</span> by condition
+(3) of <a href="Chapter01.html#vectorsinRn.def.subspace">Definition 1.7</a>. Applying condition (2) repeatedly to
+the <span class="math">\(k\)</span> vectors <span class="math">\(c_1\boldsymbol{v}_1,\ldots,c_k\boldsymbol{v}_k\)</span> shows that their sum lies in
+<span class="math">\(W\)</span>. Hence <span class="math">\(\boldsymbol{u} \in W\)</span>, and therefore <span class="math">\(\textrm{span}(S) \subseteq W\)</span>.
+
+</div>
+<div class="note">
+<div class="heading-container"><b class="heading">Note:</b></div>
+
+From the above theorem, we see that <span class="math">\(\textrm{span}(S)\)</span> is the smallest subspace of <span class="math">\(\mathbb{R}^n\)</span> containing <span class="math">\(S\)</span>.
+
+</div>
+<h2 id="vectorsinRn.sec.exercises">1.5 Exercises</h2>
+    </div>
+    <footer>&copy; S. Baskar, Department of Mathematics, IIT Bombay. &mdash; Updated: 02-Dec-2026</footer>
+    <script>
+    document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+    document.addEventListener("keydown", function(e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "s")) {
+            e.preventDefault();
+        }
+    });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tocButton = document.getElementById('toc-button');
+            const tocPanel = document.getElementById('toc-panel');
+            const closeToc = document.getElementById('close-toc');
+
+            if (localStorage.getItem('tocOpen') === 'true') {
+                tocPanel.classList.add('open');
+                localStorage.removeItem('tocOpen');
+            }
+
+            tocButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                tocPanel.classList.toggle('open');
+            });
+
+            function closeTocPanel() {
+                tocPanel.classList.remove('open');
+            }
+
+            closeToc.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeTocPanel();
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!tocPanel.contains(e.target) && e.target !== tocButton) {
+                    closeTocPanel();
+                }
+            });
+
+            tocPanel.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+
+            document.querySelectorAll('#toc-panel a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!this.getAttribute('href').startsWith('#')) {
+                        localStorage.setItem('tocOpen', 'true');
+                    }
+                    if (this.hash) {
+                        e.preventDefault();
+                        const target = document.getElementById(this.hash.substring(1));
+                        if (target) {
+                            window.scrollTo({
+                                top: target.offsetTop - 70,
+                                behavior: 'smooth'
+                            });
+                            history.pushState(null, null, this.hash);
+                            if (window.innerWidth < 768) {
+                                closeTocPanel();
+                            }
+                        }
+                    }
+                });
+            });
+
+            if (window.location.hash) {
+                const target = document.getElementById(window.location.hash.substring(1));
+                if (target) {
+                    setTimeout(() => {
+                        window.scrollTo({
+                            top: target.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }, 100);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
