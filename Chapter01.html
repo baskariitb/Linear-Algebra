@@ -1389,6 +1389,212 @@ From the above theorem, we see that <span class="math">\(\textrm{span}(S)\)</spa
 
 </div>
 <h2 id="vectorsinRn.sec.exercises">1.5 Exercises</h2>
+
+<b> The Space <span class="math">\(\mathbb{R}^n\)</span></b>
+<ol class="latex-enumerate"><li><span id="Sec1.1Ex1"></span>
+Let <span class="math">\(\boldsymbol{x}=(3,-1,2,0)\)</span> and <span class="math">\(\boldsymbol{y}=(1,4,-2,5)\)</span> in <span class="math">\(\mathbb{R}^4\)</span>. Compute the following:
+<ol class="latex-enumerate"><li><span class="math">\(2\boldsymbol{x}-3\boldsymbol{y}\)</span>, 
+</li><li><span class="math">\(\boldsymbol{x}\cdot\boldsymbol{y}\)</span>, 
+</li><li><span class="math">\(\|\boldsymbol{x}\|\)</span>, and 
+</li><li>the distance
+between <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span>.
+</li></ol><p>
+</li><li><span id="Sec1.1Ex2"></span>
+Let <span class="math">\(\boldsymbol{x}=(1,-2,2) \in \mathbb{R}^3\)</span>. Find <span class="math">\(\|\boldsymbol{x}\|\)</span>, and find the unit vector in the
+same direction as <span class="math">\(\boldsymbol{x}\)</span>. Determine all scalars <span class="math">\(c \in \mathbb{R}\)</span> for which
+<span class="math">\(\|c\,\boldsymbol{x}\| = 6\)</span>.
+</p><p>
+</li><li><span id="Sec1.1Ex3"></span>
+Find all values of <span class="math">\(t \in \mathbb{R}\)</span> for which the vectors <span class="math">\(\boldsymbol{x}=(t,2,1)\)</span> and
+<span class="math">\(\boldsymbol{y}=(t,t,-3)\)</span> in <span class="math">\(\mathbb{R}^3\)</span> are orthogonal. For each such <span class="math">\(t\)</span>, determine
+whether <span class="math">\(\boldsymbol{x}\)</span> is a unit vector.
+</p><p>
+
+</li></ol>
+<b> Linear Combinations and Linear Span</b>
+<ol class="latex-enumerate" start="4"><li><span id="Sec1.2Ex4"></span>
+Determine whether <span class="math">\(\boldsymbol{w}=(5,3,-2)\)</span> is a linear combination of
+<span class="math">\(\boldsymbol{v}_1=(1,1,0)\)</span> and <span class="math">\(\boldsymbol{v}_2=(2,0,-1)\)</span> in <span class="math">\(\mathbb{R}^3\)</span>. If so, then find the
+coefficients.
+</p><p>
+</li><li><span id="Sec1.2Ex5"></span>
+Let <span class="math">\(S=\textrm{span}\{(1,0,1),\,(0,1,1)\}\)</span>. Write <span class="math">\(S\)</span> as the set of all
+<span class="math">\((x,y,z) \in \mathbb{R}^3\)</span> satisfying a single linear equation, and verify that
+<span class="math">\((2,-1,1)\in S\)</span> while <span class="math">\((1,1,1)\notin S\)</span>. What is the geometric interpretation
+of <span class="math">\(S\)</span>?
+</p><p>
+</li><li><span id="Sec1.2Ex6"></span>
+Determine whether the vectors <span class="math">\((1,1,1)\)</span>, <span class="math">\((1,2,3)\)</span> and <span class="math">\((1,0,-1)\)</span> span <span class="math">\(\mathbb{R}^3\)</span>.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.1:</b></div>
+
+Before computing, look for a relation among the three vectors and apply
+<a href="Chapter01.html#vectorsinRn.thm.redundant">Theorem 1.3</a>.
+
+</div><p>
+</li><li><span id="Sec1.2Ex7"></span>
+In each case, determine whether <span class="math">\(\boldsymbol{v} \in \textrm{span}\{\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\}\)</span>,
+and where it does, write <span class="math">\(\boldsymbol{v}\)</span> as a linear combination of
+<span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_k\)</span>.
+<ol class="latex-enumerate"><li><span class="math">\(\boldsymbol{v}_1=(1,1,0)\)</span>, <span class="math">\(\boldsymbol{v}_2=(2,2,1)\)</span>, <span class="math">\(\boldsymbol{v}_3=(0,0,2)\)</span> and
+          <span class="math">\(\boldsymbol{v}=(3,4,5)\)</span>;
+    </li><li><span class="math">\(\boldsymbol{v}_1=(1,2,0)\)</span>, <span class="math">\(\boldsymbol{v}_2=(2,5,0)\)</span>, <span class="math">\(\boldsymbol{v}_3=(0,0,2)\)</span>,
+          <span class="math">\(\boldsymbol{v}_4=(0,0,0)\)</span> and <span class="math">\(\boldsymbol{v}=(a,b,c)\)</span>, where <span class="math">\(a,b,c \in \mathbb{R}\)</span> are
+          arbitrary. Equivalently, decide whether <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3,\boldsymbol{v}_4\)</span>
+span <span class="math">\(\mathbb{R}^3\)</span>.
+</li></ol><p>
+</li><li><span id="Sec1.2Ex8"></span>
+Describe the following subsets of <span class="math">\(\mathbb{R}^3\)</span> geometrically.
+<ol class="latex-enumerate"><li><span class="math">\(\textrm{span}\{(1,1,-1),\,(-1,-1,1)\}\)</span>;
+    </li><li><span class="math">\(\textrm{span}\{(0,1,1),\,(1,1,0),\,(0,0,0)\}\)</span>.
+</li></ol>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.2:</b></div>
+
+In each case first delete the vectors that may be removed without changing the
+span, using <a href="Chapter01.html#vectorsinRn.thm.redundant">Theorem 1.3</a>.
+
+</div><p>
+</li><li><span id="Sec1.2Ex9"></span>
+Let <span class="math">\(\boldsymbol{v},\boldsymbol{w} \in \mathbb{R}^n\)</span> and let <span class="math">\(\boldsymbol{x}=\boldsymbol{v}+\boldsymbol{w}\)</span> and
+<span class="math">\(\boldsymbol{y}=\boldsymbol{v}-\boldsymbol{w}\)</span>. Show that <span class="math">\(\boldsymbol{v}\)</span> and <span class="math">\(\boldsymbol{w}\)</span> are linear
+combinations of <span class="math">\(\boldsymbol{x}\)</span> and <span class="math">\(\boldsymbol{y}\)</span>, and deduce that
+<span class="math">\(\textrm{span}\{\boldsymbol{v},\boldsymbol{w}\}=\textrm{span}\{\boldsymbol{x},\boldsymbol{y}\}\)</span>.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.3:</b></div>
+
+Add and subtract the two defining equations. For the second part use
+<a href="Chapter01.html#vectorsinRn.thm.smallest">Theorem 1.8</a> in both directions.
+
+</div><p>
+
+</li></ol>
+<b> Linear Independence and Dependence</b>
+<ol class="latex-enumerate" start="10"><li><span id="Sec1.3Ex10"></span>
+Determine whether each of the following sets of vectors in <span class="math">\(\mathbb{R}^3\)</span> is linearly
+independent. If the set is dependent, then obtain a linear dependence relation.
+<ol class="latex-enumerate"><li><span class="math">\((1,2,3)\)</span>, <span class="math">\((0,1,4)\)</span>, <span class="math">\((0,0,5)\)</span>;
+    </li><li><span class="math">\((1,2,-1)\)</span>, <span class="math">\((2,4,-2)\)</span>, <span class="math">\((3,1,0)\)</span>.
+</li></ol><p>
+</li><li><span id="Sec1.3Ex11"></span>
+Find all values of <span class="math">\(t \in \mathbb{R}\)</span> for which the vectors <span class="math">\((1,1,0)\)</span>, <span class="math">\((0,1,1)\)</span> and
+<span class="math">\((t,0,1)\)</span> in <span class="math">\(\mathbb{R}^3\)</span> are linearly dependent.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.4:</b></div>
+
+Write down the homogeneous system and eliminate two of the three unknowns.
+
+</div><p>
+</li><li><span id="Sec1.3Ex12"></span>
+Let <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3 \in \mathbb{R}^n\)</span> be linearly independent. Prove
+that <span class="math">\(\boldsymbol{v}_1+\boldsymbol{v}_2\)</span>, <span class="math">\(\boldsymbol{v}_2+\boldsymbol{v}_3\)</span> and <span class="math">\(\boldsymbol{v}_3+\boldsymbol{v}_1\)</span> are
+linearly independent.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.5:</b></div>
+
+Set a linear combination of the three new vectors equal to <span class="math">\(\boldsymbol{0}\)</span>, collect
+the coefficients of <span class="math">\(\boldsymbol{v}_1\)</span>, <span class="math">\(\boldsymbol{v}_2\)</span> and <span class="math">\(\boldsymbol{v}_3\)</span>, and use the
+independence of the original vectors.
+
+</div><p>
+</li><li><span id="Sec1.3Ex13"></span>
+Let <span class="math">\(\boldsymbol{v}_1=(1,0,0)\)</span>, <span class="math">\(\boldsymbol{v}_2=(1,1,0)\)</span>, <span class="math">\(\boldsymbol{v}_3=(1,1,1)\)</span> and
+<span class="math">\(\boldsymbol{v}_4=(2,3,4)\)</span> in <span class="math">\(\mathbb{R}^3\)</span>.
+<ol class="latex-enumerate"><li>Find scalars <span class="math">\(a_1,a_2,a_3,a_4\)</span>, not all zero, such that
+          <div class="math">\[a_1\boldsymbol{v}_1+a_2\boldsymbol{v}_2+a_3\boldsymbol{v}_3+a_4\boldsymbol{v}_4=\boldsymbol{0}.\]</div>
+    </li><li>Show that <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3\)</span> are linearly independent.
+    </li><li>Determine which sets of three of the four vectors are linearly
+          independent.
+</li></ol><p>
+</li><li><span id="Sec1.3Ex14"></span>
+Let <span class="math">\(\boldsymbol{v}_1,\ldots,\boldsymbol{v}_s \in \mathbb{R}^n\)</span> be linearly independent, let <span class="math">\(i\)</span> and
+<span class="math">\(j\)</span> be distinct indices and let <span class="math">\(\alpha \in \mathbb{R}\)</span>. Prove that the vectors
+obtained by replacing <span class="math">\(\boldsymbol{v}_i\)</span> with <span class="math">\(\boldsymbol{v}_i+\alpha\,\boldsymbol{v}_j\)</span>, the other
+vectors being unchanged, are linearly independent.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.6:</b></div>
+
+Equate a linear combination of the new vectors to <span class="math">\(\boldsymbol{0}\)</span> and collect the
+coefficients of <span class="math">\(\boldsymbol{v}_i\)</span> and of <span class="math">\(\boldsymbol{v}_j\)</span>.
+
+</div><p>
+
+</li></ol>
+<b> Vector Subspaces of <span class="math">\(\mathbb{R}^n\)</span></b>
+<ol class="latex-enumerate" start="15"><li><span id="Sec1.4Ex15"></span>
+Which of the following subsets of <span class="math">\(\mathbb{R}^3\)</span> are subspaces of <span class="math">\(\mathbb{R}^3\)</span>?
+<ol class="latex-enumerate"><li><span class="math">\(\{\,(x_1+x_2+x_3,\; x_2+x_3,\; x_3) : x_1,x_2,x_3 \in \mathbb{R} \,\}\)</span>;
+    </li><li><span class="math">\(\{\,(x_1,x_2,x_3) \in \mathbb{R}^3 : x_1x_2x_3 = 0 \,\}\)</span>;
+    </li><li><span class="math">\(\{\,(x_1,x_2,x_3) \in \mathbb{R}^3 : |x_1| \leq 1,\ |x_2| \leq 1,\
+          |x_3| \leq 1 \,\}\)</span>.
+</li></ol><p>
+</li><li><span id="Sec1.4Ex16"></span>
+Let <span class="math">\(\alpha_1,\alpha_2,\alpha_3 \in \mathbb{R}\)</span> be fixed and let
+<div class="math">\[
+W = \{\,(x_1,x_2,x_3,x_4) \in \mathbb{R}^4 :
+x_4 = \alpha_1x_1+\alpha_2x_2+\alpha_3x_3 \,\}.
+\]</div>
+Show that <span class="math">\(W\)</span> is a subspace of <span class="math">\(\mathbb{R}^4\)</span> and that
+<div class="math">\[
+W = \textrm{span}\{(1,0,0,\alpha_1),\,(0,1,0,\alpha_2),\,(0,0,1,\alpha_3)\}.
+\]</div>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.7:</b></div>
+
+Rewrite the defining condition as a homogeneous equation, and then write a
+general element of <span class="math">\(W\)</span> with <span class="math">\(x_1,x_2,x_3\)</span> chosen freely.
+
+</div><p>
+
+</li><li><span id="Sec1.4Ex17"></span>
+Prove or disprove the following statements.
+<ol class="latex-enumerate"><li>If <span class="math">\(W\)</span> is a subspace of <span class="math">\(\mathbb{R}^n\)</span>, then <span class="math">\(\mathbb{R}^n \setminus W\)</span> is a subspace
+          of <span class="math">\(\mathbb{R}^n\)</span>.
+    </li><li>If <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3 \in \mathbb{R}^n\)</span>, then
+          <div class="math">\[\{\,a_1\boldsymbol{v}_1+a_2\boldsymbol{v}_2+a_3\boldsymbol{v}_3 : a_1 \geq 0,\
+          a_2,a_3 \in \mathbb{R} \,\}\]</div> is a subspace of <span class="math">\(\mathbb{R}^n.\)</span>
+</li></ol><p>
+</li><li><span id="Sec1.4Ex18"></span>
+Let <span class="math">\(W=\{(x,y,z)\in\mathbb{R}^3 : x+2y-z=0\}\)</span>. Find two vectors
+<span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2\)</span> with <span class="math">\(W=\textrm{span}\{\boldsymbol{v}_1,\boldsymbol{v}_2\}\)</span>, and show that they
+are linearly independent.
+</p><p>
+</li><li><span id="Sec1.4Ex19"></span>
+Let <span class="math">\(W_1\)</span> and <span class="math">\(W_2\)</span> be subspaces of <span class="math">\(\mathbb{R}^n\)</span>. Prove that <span class="math">\(W_1 \cup W_2\)</span> is a
+subspace of <span class="math">\(\mathbb{R}^n\)</span> if and only if <span class="math">\(W_1 \subseteq W_2\)</span> or
+<span class="math">\(W_2 \subseteq W_1\)</span>.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.8:</b></div>
+
+One direction is immediate. For the other, argue by contradiction: assume
+neither containment holds, choose <span class="math">\(\boldsymbol{u} \in W_1\)</span> with
+<span class="math">\(\boldsymbol{u} \notin W_2\)</span> and <span class="math">\(\boldsymbol{w} \in W_2\)</span> with <span class="math">\(\boldsymbol{w} \notin W_1\)</span>, and
+consider <span class="math">\(\boldsymbol{u}+\boldsymbol{w}\)</span>.
+
+</div><p>
+</li><li><span id="Sec1.4Ex20"></span>
+State whether each of the following is true or false. Prove the true
+statements, and give a counterexample for the false ones.
+<ol class="latex-enumerate"><li>If <span class="math">\(\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3,\boldsymbol{v}_4 \in \mathbb{R}^4\)</span> and
+          <span class="math">\(\{\boldsymbol{v}_1,\boldsymbol{v}_3,\boldsymbol{v}_4\}\)</span> is linearly independent, then
+          <span class="math">\(\{\boldsymbol{v}_1,\boldsymbol{v}_2,\boldsymbol{v}_3\}\)</span> is linearly independent.
+    </li><li>If <span class="math">\(S_1\)</span> and <span class="math">\(S_2\)</span> are finite subsets of <span class="math">\(\mathbb{R}^n\)</span>, then
+          <span class="math">\(\textrm{span}(S_1 \cup S_2) = \textrm{span}(S_1) \cup \textrm{span}(S_2)\)</span>.
+    </li><li>The intersection of two subspaces of <span class="math">\(\mathbb{R}^n\)</span> cannot be empty.
+    </li><li>The union of two linearly independent subsets of <span class="math">\(\mathbb{R}^n\)</span> is linearly
+          independent.
+    </li><li>The intersection of two linearly independent subsets of <span class="math">\(\mathbb{R}^n\)</span> is
+          linearly independent.
+</li></ol>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 1.9:</b></div>
+
+Three of the five statements are false, and in each of those cases standard
+unit vectors provide a counterexample.
+
+</div><p>
+
+</li></ol>
     </div>
     <footer>&copy; S. Baskar, Department of Mathematics, IIT Bombay. &mdash; Updated: 02-Dec-2026</footer>
     <script>
