@@ -79,8 +79,8 @@ Examples</a></div>
 Elimination</a></div>
 <div class="toc-item toc-subsubsection"><a href="Chapter02.html#the-backward-phase">2.6.3.1 The backward phase</a></div>
 <div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.inversecomputation">2.6.4 Computing the Inverse by Row Reduction</a></div>
-<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.invertibilitycriteria">2.6.5 Criteria for
-Invertibility</a></div>
+<div class="toc-item toc-subsection"><a href="Chapter02.html#systemlinearequations.subsec.invertibilitycriteria">2.6.5 Criteria for Invertibility</a></div>
+<div class="toc-item toc-section"><a href="Chapter02.html#systemlinearequations.sec.exercises">2.7 Exercises</a></div>
 </div></div>
 <div class="toc-chapter "><a href="Chapter03.html" class="chapter-link">CH 3: Basis and Dimension</a><div class="toc-sections ">
 <div class="toc-item "><a href="Chapter03.html#basisdimension.ch">Basis and Dimension</a></div>
@@ -2805,8 +2805,7 @@ and is therefore invertible.
 
 To solve a system <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span> with a single right-hand side, Gauss elimination applied to <span class="math">\([\,A \mid \boldsymbol{b}\,]\)</span> requires less computation than computing <span class="math">\(A^{-1}\)</span> and then forming <span class="math">\(A^{-1}\boldsymbol{b}\)</span>. Indeed, the inversion algorithm reduces <span class="math">\([\,A \mid I_n\,]\)</span>, which has <span class="math">\(n\)</span> columns to the right of <span class="math">\(A\)</span> instead of one, and a further matrix-vector multiplication is then needed. Computing <span class="math">\(A^{-1}\)</span> is useful when several systems with the same coefficient matrix <span class="math">\(A\)</span> and different right-hand sides are to be solved.
 
-</div><h3 id="systemlinearequations.subsec.invertibilitycriteria">2.6.5 Criteria for
-Invertibility</h3><p>
+</div><h3 id="systemlinearequations.subsec.invertibilitycriteria">2.6.5 Criteria for Invertibility</h3><p>
 The following theorem collects seven conditions, obtained in this chapter and in <a href="Chapter01.html#vectorsinRn.ch">Chapter 1</a>, each of which is equivalent to the invertibility of a square matrix.
 </p><div class="theorem" id="systemlinearequations.thm.equivalences">
 <div class="heading-container"><b class="heading">Theorem 2.20 (Equivalent conditions for invertibility):</b></div>
@@ -2898,6 +2897,322 @@ the inverse of <span class="math">\(B\)</span>, and by
 <span class="math">\(BA = A^{-1}A = I_n\)</span>.
 
 </div>
+<h2 id="systemlinearequations.sec.exercises">2.7 Exercises</h2><p>
+
+<b> Definition and Consistency</b>
+<ol class="latex-enumerate"><li><span id="Sec2.1Ex1"></span>
+For each of the following systems of two equations in two unknowns, describe
+the two lines in the plane, decide which of the three cases of
+<a href="Chapter02.html#systemlinearequations.thm.threecases">Theorem 2.1</a> occurs, and write down the solution
+set.
+<ol class="latex-enumerate"><li><span class="math">\(2x_1 - x_2 = 1\)</span> and <span class="math">\(-4x_1 + 2x_2 = 3\)</span>;
+    </li><li><span class="math">\(3x_1 + x_2 = 5\)</span> and <span class="math">\(x_1 - 2x_2 = 4\)</span>;
+    </li><li><span class="math">\(x_1 - 3x_2 = 2\)</span> and <span class="math">\(-2x_1 + 6x_2 = -4\)</span>.
+</li></ol><div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.1:</b></div>
+
+In (i) and (iii) compare the left hand side of the second equation with that of
+the first.
+
+</div><p>
+</li><li><span id="Sec2.1Ex2"></span>
+Let <span class="math">\(h,k \in \mathbb{R}\)</span> and consider the system
+<div class="math">\[
+\begin{array}{rcrcr}
+ x_1 & + & h\,x_2 & = & 2 \\
+4x_1 & + &   8x_2 & = & k .
+\end{array}
+\]</div>
+Find all values of <span class="math">\(h\)</span> and <span class="math">\(k\)</span> for which the system has
+<ol class="latex-enumerate"><li>no solution;
+    </li><li>exactly one solution;
+    </li><li>infinitely many solutions.
+</li></ol><p>
+
+</li></ol>
+<b> Matrices and Matrix Operations</b>
+<ol class="latex-enumerate" start="3"><li><span id="Sec2.2Ex3"></span>
+Let
+<div class="math">\[
+A = \begin{bmatrix} 1 & 2 & -1 \\ 0 & 3 & 4 \end{bmatrix},
+\qquad
+B = \begin{bmatrix} 2 & 0 \\ 1 & -1 \\ 3 & 5 \end{bmatrix},
+\qquad
+C = \begin{bmatrix} 1 & -2 & 0 \\ 3 & 1 & 5 \end{bmatrix}.
+\]</div>
+Compute <span class="math">\(A+C\)</span>, <span class="math">\(2A-3C\)</span>, <span class="math">\(AB\)</span>, <span class="math">\(BA\)</span> and <span class="math">\(CB\)</span>. Which of the products <span class="math">\(AC\)</span> and
+<span class="math">\(C^{T}A\)</span> are defined, and what are their sizes?
+</p><div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.2:</b></div>
+
+Write the sizes side by side before computing any product. The inner numbers
+must agree.
+
+</div><p>
+</li><li><span id="Sec2.2Ex4"></span>
+Let <span class="math">\(A\)</span> and <span class="math">\(B\)</span> be square matrices of order <span class="math">\(n\)</span>. A square matrix is called
+triangular if it is upper triangular or lower triangular. Determine whether each
+of the following statements is true or false. Prove each true statement and
+give a counterexample to each false statement.
+<ol class="latex-enumerate"><li>The zero matrix of order <span class="math">\(n\)</span> is diagonal.
+    </li><li>If <span class="math">\(A\)</span> is upper triangular, then <span class="math">\(A^{T}\)</span> is upper triangular.
+    </li><li>The identity matrix <span class="math">\(I_n\)</span> is upper triangular.
+    </li><li>Every lower triangular matrix is symmetric.
+    </li><li>If <span class="math">\(A\)</span> is both symmetric and skew-symmetric, then <span class="math">\(A=O\)</span>.
+    </li><li>If <span class="math">\(A\)</span> and <span class="math">\(B\)</span> are triangular, then <span class="math">\(A+B\)</span> is triangular.
+</li></ol><p>
+</li><li><span id="Sec2.2Ex5"></span>
+Write each of the following systems in the form <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span>, express
+<span class="math">\(A\boldsymbol{x}\)</span> as a linear combination of the columns of <span class="math">\(A\)</span>, and use
+<a href="Chapter02.html#systemlinearequations.thm.matrixform">Theorem 2.5</a> to decide whether the system is
+consistent.
+<ol class="latex-enumerate"><li><span class="math">\(2x_1 + x_2 = 1\)</span> and <span class="math">\(4x_1 + 2x_2 = 3\)</span>;
+    </li><li><span class="math">\(2x_1 + x_2 = 1\)</span> and <span class="math">\(4x_1 + 2x_2 = 2\)</span>.
+</li></ol>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.3:</b></div>
+
+The two systems have the same coefficient matrix. Describe the span of its two
+columns before looking at <span class="math">\(\boldsymbol{b}\)</span>.
+
+</div><p>
+</li><li><span id="Sec2.2Ex6"></span>
+Let <span class="math">\(A\)</span> be a square matrix. Show that there exist a symmetric matrix <span class="math">\(B\)</span> and a
+skew-symmetric matrix <span class="math">\(C\)</span> such that <span class="math">\(A = B + C\)</span>. Are <span class="math">\(B\)</span> and <span class="math">\(C\)</span> unique?
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.4:</b></div>
+
+If <span class="math">\(A = B + C\)</span> with <span class="math">\(B\)</span> symmetric and <span class="math">\(C\)</span> skew-symmetric, compute <span class="math">\(A^{T}\)</span>.
+
+</div><p>
+
+</li></ol><p>
+<b> Row Operations and Echelon Forms</b>
+<ol class="latex-enumerate" start="7"><li><span id="Sec2.3Ex7"></span>
+For each of the following matrices, state whether it is in reduced row echelon
+form, in row echelon form but not reduced, or in neither. When a matrix is in
+row echelon form, list its pivots and its pivot columns.<br>begineqnarray*5mm]
+   (i) <span class="math">\(\begin{bmatrix} 3 & 1 & -2 \\ 0 & 0 & 5 \\ 0 & 0 & 0 \end{bmatrix}\)</span>;
+    (ii) <span class="math">\(\begin{bmatrix} 1 & 0 & 4 \\ 0 & 1 & -3 \end{bmatrix}\)</span>;
+    (iii) <span class="math">\(\begin{bmatrix} 1 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix}\)</span>;<br>begineqnarray*5mm]
+    (iv) <span class="math">\(\begin{bmatrix} 0 & 1 & 5 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0
+          \end{bmatrix}\)</span>;
+    (v) <span class="math">\(\begin{bmatrix} 1 & 3 & 2 \\ 0 & 2 & 1 \\ 0 & 1 & 4 \end{bmatrix}\)</span>.
+</p><div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.5:</b></div>
+
+Check the two conditions of <a href="Chapter02.html#systemlinearequations.def.ref">Definition 2.13</a> first, and only
+then the two extra conditions of <a href="Chapter02.html#systemlinearequations.def.rref">Definition 2.14</a>.
+
+</div><p>
+</li><li><span id="Sec2.3Ex8"></span>
+Show that
+<div class="math">\[
+A = \begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}
+\qquad\text{and}\qquad
+B = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+\]</div>
+are row equivalent, by exhibiting a sequence of elementary row operations
+carrying <span class="math">\(A\)</span> to <span class="math">\(B\)</span>. Then write down the sequence that carries <span class="math">\(B\)</span> back to <span class="math">\(A\)</span>.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.6:</b></div>
+
+For the second part use <a href="Chapter02.html#systemlinearequations.rem.reversible">Remark 2.7</a>: invert
+each operation and reverse the order.
+
+</div><p>
+</li><li><span id="Sec2.3Ex9"></span>
+Write down all possible forms of a <span class="math">\(3 \times 4\)</span> matrix in reduced row echelon
+form. Use <span class="math">\(\ast\)</span> to denote an entry that may take any real value.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.7:</b></div>
+
+Classify the matrices by the number <span class="math">\(r\)</span> of nonzero rows and by the pivot
+columns <span class="math">\(j_1 < \cdots < j_r\)</span>.
+
+</div><p>
+
+</li></ol><p>
+<b> Gauss Elimination</b>
+<ol class="latex-enumerate" start="10"><li><span id="Sec2.4Ex10"></span>
+Solve by Gauss elimination and back substitution:
+<div class="math">\[
+\begin{array}{rcrcrcr}
+2x_1 & + &  x_2 & - &  x_3 & = & 1 \\
+ x_1 & - &  x_2 & + & 2x_3 & = & 4 \\
+3x_1 & + & 2x_2 & + &  x_3 & = & 7 .
+\end{array}
+\]</div>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.8:</b></div>
+
+An interchange at the start makes the arithmetic easier. Fractions can be avoided by replacing an operation <span class="math">\(R_i \to R_i - (a_{ij}/a_{kj})R_k\)</span> by the two operations <span class="math">\(R_i \to a_{kj}R_i\)</span> and <span class="math">\(R_i \to R_i - a_{ij}R_k\)</span>.
+
+</div><p>
+</li><li><span id="Sec2.4Ex11"></span>
+Let <span class="math">\(\beta \in \mathbb{R}\)</span> and consider the system
+<div class="math">\[
+\begin{array}{rcrcrcr}
+     x_1 &   &     & + & \beta\,x_3     & = & -1 \\
+         &   & x_2 & - & x_3            & = & 1 \\
+\beta\,x_1 & + & x_2 & + & (\beta-1)\,x_3 & = & 0 .
+\end{array}
+\]</div>
+Use reduction to a row echelon form to find all values of <span class="math">\(\beta\)</span> for which the
+system has
+<ol class="latex-enumerate"><li>no solution;
+    </li><li>exactly one solution;
+    </li><li>infinitely many solutions.
+</li></ol><p>
+</li><li><span id="Sec2.4Ex12"></span>
+Let <span class="math">\(A\)</span> be an <span class="math">\(m \times n\)</span> matrix and let <span class="math">\(\boldsymbol{b} \in \mathbb{R}^m\)</span>. Suppose the
+forward phase applied to <span class="math">\([\,A \mid \boldsymbol{b}\,]\)</span> produces <span class="math">\([\,U \mid \boldsymbol{c}\,]\)</span>.
+Prove that <span class="math">\(U\)</span> is a row echelon form of <span class="math">\(A\)</span>, and give an example of an <span class="math">\(A\)</span> and a
+<span class="math">\(\boldsymbol{b}\)</span> for which <span class="math">\([\,U \mid \boldsymbol{c}\,]\)</span> has more nonzero rows than <span class="math">\(U\)</span> does.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.9:</b></div>
+
+For the first part, note that a row operation on <span class="math">\([\,A \mid \boldsymbol{b}\,]\)</span> performs
+the same operation on the first <span class="math">\(n\)</span> columns. For the second, an inconsistent
+system is what is wanted.
+
+</div><p>
+
+</li></ol><p>
+<b> The Solution Set of a Linear System</b>
+<ol class="latex-enumerate" start="13"><li><span id="Sec2.5Ex13"></span>
+For the system
+<div class="math">\[
+\begin{array}{rcrcrcr}
+ x_1 & + &  x_2 & + & 2x_3 & = & 1 \\
+2x_1 & + & 3x_2 & + & 5x_3 & = & 3 \\
+ x_1 & + & 2x_2 & + & 3x_3 & = & 2 ,
+\end{array}
+\]</div>
+identify the pivot variables and the free variables, and write the general
+solution in the form <span class="math">\(\boldsymbol{x}_p + \boldsymbol{h}\)</span>, where <span class="math">\(\boldsymbol{x}_p\)</span> is a particular
+solution and <span class="math">\(\boldsymbol{h}\)</span> lies in the solution space of <span class="math">\(A\boldsymbol{x}=\boldsymbol{0}\)</span>, <span class="math">\(A\)</span>
+being the coefficient matrix of the system.
+</p><p>
+</li><li><span id="Sec2.5Ex14"></span>
+While solving a system <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span> of four linear equations in four
+unknowns, the augmented matrix <span class="math">\([\,A \mid \boldsymbol{b}\,]\)</span> is reduced by elementary
+row operations to
+<div class="math">\[
+\left[
+\begin{array}{rrrr|r}
+1 & 3 &  5 & 7 & -1 \\
+0 & 2 & -2 & 5 & -3 \\
+0 & 0 &  5 & 2 &  0 \\
+0 & 0 &  0 & s &  t
+\end{array}
+\right],
+\]</div>
+where <span class="math">\(s,t \in \mathbb{R}\)</span>. Find all values of <span class="math">\(s\)</span> and <span class="math">\(t\)</span> for which the system
+<span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span> has
+<ol class="latex-enumerate"><li>exactly one solution;
+    </li><li>exactly two solutions;
+    </li><li>no solution;
+    </li><li>infinitely many solutions.
+</li></ol><p>
+</li><li><span id="Sec2.5Ex15"></span>
+Let <span class="math">\(\boldsymbol{b} \in \mathbb{R}^3\)</span>.
+<ol class="latex-enumerate"><li>Let <span class="math">\(A\)</span> be a <span class="math">\(3 \times 3\)</span> matrix such that the system
+          <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span> has no solution. Determine whether there exists
+          <span class="math">\(\boldsymbol{y} \in \mathbb{R}^3\)</span> for which the system <span class="math">\(A\boldsymbol{x}=\boldsymbol{y}\)</span> has exactly
+          one solution.
+    </li><li>Let <span class="math">\(A\)</span> be a <span class="math">\(3 \times 4\)</span> matrix such that the system
+          <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span> has no solution. Determine whether there exists
+          <span class="math">\(\boldsymbol{y} \in \mathbb{R}^3\)</span> for which the system <span class="math">\(A\boldsymbol{x}=\boldsymbol{y}\)</span> has exactly
+          one solution.
+</li></ol>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.10:</b></div>
+
+For (i), use <a href="Chapter02.html#Sec2.4Ex12">Exercise 12</a> and
+<a href="Chapter02.html#systemlinearequations.prob.squarenozero">Problem 2.7</a>.
+
+</div><p>
+
+</li></ol><p>
+<b> The Inverse of a Matrix</b>
+<ol class="latex-enumerate" start="16"><li><span id="Sec2.6Ex16"></span>
+Use <a href="Chapter02.html#systemlinearequations.thm.inversionalgorithm">Theorem 2.19</a> to find the inverse of
+<div class="math">\[
+A = \begin{bmatrix}
+1 & 2 & 3 & 4 \\
+2 & 2 & 3 & 4 \\
+3 & 3 & 3 & 4 \\
+4 & 4 & 4 & 4
+\end{bmatrix}.
+\]</div>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.11:</b></div>
+
+Subtracting from each of the first three rows the row below it produces many
+zero entries.
+
+</div><p>
+</li><li><span id="Sec2.6Ex17"></span>
+Let
+<div class="math">\[
+A = \begin{bmatrix}
+ 1 &   1 & 1 &  0 \\
+-3 & -17 & 1 &  2 \\
+ 4 & -24 & 8 & -5 \\
+ 0 &  -7 & 2 &  2
+\end{bmatrix}.
+\]</div>
+Assuming that <span class="math">\(A\)</span> is invertible, find the last column and the last row of
+<span class="math">\(A^{-1}\)</span> without computing the other entries of <span class="math">\(A^{-1}\)</span>.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.12:</b></div>
+
+By <a href="Chapter02.html#systemlinearequations.prob.aej">Problem 2.2</a>, the last column of <span class="math">\(A^{-1}\)</span> is
+<span class="math">\(A^{-1}\boldsymbol{e}_4\)</span>. For the last row, use
+<a href="Chapter02.html#systemlinearequations.prob.invtranspose">Problem 2.8</a>.
+
+</div><p>
+</li><li><span id="Sec2.6Ex18"></span>
+<ol class="latex-enumerate"><li>Write <span class="math">\(A = \begin{bmatrix} 1 & 2 \\ 3 & 7 \end{bmatrix}\)</span> as a product
+          of elementary matrices.
+    </li><li>Let <span class="math">\(N\)</span> be a square matrix with <span class="math">\(N^{3}=O\)</span>, where <span class="math">\(N^{2}=NN\)</span> and
+          <span class="math">\(N^{3}=N^{2}N\)</span>. Prove that <span class="math">\(I-N\)</span> is invertible and that
+          <span class="math">\((I-N)^{-1} = I + N + N^{2}\)</span>.
+</li></ol>
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.13:</b></div>
+
+For (i), <a href="Chapter02.html#Sec2.3Ex8">Exercise 8</a> already reduced <span class="math">\(A\)</span> to <span class="math">\(I\)</span>; use
+<a href="Chapter02.html#systemlinearequations.cor.productelementary">Corollary 2.5</a>. For (ii), multiply out.
+
+</div><p>
+</li><li><span id="Sec2.6Ex19"></span>
+Prove or disprove each of the following statements. For a square matrix <span class="math">\(A\)</span> we
+write <span class="math">\(A^{2} = AA\)</span>.
+<ol class="latex-enumerate"><li>Let <span class="math">\(A\)</span> be an <span class="math">\(m \times n\)</span> matrix. There is no matrix <span class="math">\(B\)</span> such that
+          <span class="math">\(BA = 2A\)</span>.
+    </li><li>The inverse of an invertible symmetric matrix is symmetric.
+    </li><li>Let <span class="math">\(A\)</span> be an <span class="math">\(m \times n\)</span> matrix and let <span class="math">\(\boldsymbol{b} \in \mathbb{R}^m\)</span>. If
+          <span class="math">\(\boldsymbol{u}\)</span> and <span class="math">\(\boldsymbol{v}\)</span> are solutions of <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span>, then so
+          is <span class="math">\(\boldsymbol{u}+\boldsymbol{v}\)</span>.
+    </li><li>Let <span class="math">\(A\)</span> be a square matrix of order <span class="math">\(n\)</span>. If the system
+          <span class="math">\(A\boldsymbol{x}=\boldsymbol{b}\)</span> has a solution for every <span class="math">\(\boldsymbol{b} \in \mathbb{R}^n\)</span>, then
+          for every <span class="math">\(\boldsymbol{b} \in \mathbb{R}^n\)</span> this solution is unique.
+    </li><li>Let <span class="math">\(A\)</span> be a square matrix. If <span class="math">\(A^{2} = A\)</span>, then <span class="math">\(A = I\)</span> or <span class="math">\(A = O\)</span>.
+</li></ol><p>
+</li><li><span id="Sec2.6Ex20"></span>
+Let <span class="math">\(A\)</span> and <span class="math">\(B\)</span> be square matrices of order <span class="math">\(n\)</span>. Prove that if <span class="math">\(I-BA\)</span> is
+invertible, then <span class="math">\(I-AB\)</span> is invertible.
+<div class="hint">
+<div class="heading-container"><b class="heading">Hint 2.14:</b></div>
+
+Let <span class="math">\(C = (I-BA)^{-1}\)</span>. Look for an inverse of <span class="math">\(I-AB\)</span> of the form <span class="math">\(I + AXB\)</span>, and
+use <a href="Chapter02.html#systemlinearequations.thm.onesided">Theorem 2.21</a>.
+
+</div><p>
+
+</li></ol>
     </div>
     <footer>&copy; S. Baskar, Department of Mathematics, IIT Bombay. &mdash; Updated: 30-Dec-2026</footer>
     <script>
