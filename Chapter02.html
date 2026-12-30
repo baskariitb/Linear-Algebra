@@ -624,7 +624,7 @@ Let <span class="math">\(A=[a_{ij}]\)</span> be an <span class="math">\(m\times 
           <b>diagonal entries</b>, and they are said to lie on the
           <b>main diagonal</b>.
     </li><li>A square matrix is <b>upper triangular</b> if <span class="math">\(a_{ij}=0\)</span> whenever
-          <span class="math">\(i>j\)</span>, and <b>lower triangular</b> if <span class="math">\(a_{ij}=0\)</span> whenever <span class="math">\(i<j\)</span>. It
+          <span class="math">\(i > j\)</span>, and <b>lower triangular</b> if <span class="math">\(a_{ij}=0\)</span> whenever <span class="math">\(i < j\)</span>. It
           is <b>diagonal</b> if <span class="math">\(a_{ij}=0\)</span> whenever
           <span class="math">\(i \neq j\)</span>.
     </li><li>The <b>identity matrix</b> of order <span class="math">\(n\)</span>, written <span class="math">\(I_n\)</span> or simply
@@ -1645,9 +1645,9 @@ elimination</b>, which we discuss in this section.
 As the first step, we discuss the procedure that reduces a given matrix to a row echelon form.  This procedure is referred to as the <b>forward phase</b>.
 <h4 id="the-forward-phase">2.4.1.1 The forward phase</h4><p>
 Let <span class="math">\(A\)</span> be an <span class="math">\(m \times n\)</span> matrix, and set <span class="math">\(k=1\)</span>.
-<ol class="latex-enumerate"><li><b>If</b> <span class="math">\(k>m\)</span>, or if rows <span class="math">\(k,\ldots,m\)</span> are all zero rows, stop.
+<ol class="latex-enumerate"><li><b>If</b> <span class="math">\(k > m\)</span>, or if rows <span class="math">\(k,\ldots,m\)</span> are all zero rows, stop.
     </li><li><b>Otherwise</b>, let <span class="math">\(j\)</span> be the smallest index of a column having a nonzero entry in one of the rows <span class="math">\(k,\ldots,m\)</span>.
-    </li><li>If the entry in row <span class="math">\(k\)</span> and column <span class="math">\(j\)</span> is zero, choose a row <span class="math">\(i>k\)</span> with
+    </li><li>If the entry in row <span class="math">\(k\)</span> and column <span class="math">\(j\)</span> is zero, choose a row <span class="math">\(i > k\)</span> with
           a nonzero entry in column <span class="math">\(j\)</span> and perform
           <span class="math">\(R_k \leftrightarrow R_i\)</span>. Row <span class="math">\(k\)</span> now has its pivot in column <span class="math">\(j\)</span>.
     </li><li>For each <span class="math">\(i = k+1,\ldots,m\)</span>, perform
@@ -1669,7 +1669,7 @@ Let <span class="math">\(A\)</span> be an <span class="math">\(m \times n\)</spa
 </div><div class="proofs">
 <div class="heading-container"><b class="heading">Proof:</b></div>
 
-Apply the forward phase to <span class="math">\(A\)</span>. Since the counter <span class="math">\(k\)</span> increases by <span class="math">\(1\)</span> on each pass, and step (1) stops the process once <span class="math">\(k>m\)</span>, the process stops after at most <span class="math">\(m\)</span> passes. Let <span class="math">\(U\)</span> be the matrix obtained when it stops. Every step that changes the matrix is an elementary row operation, so <span class="math">\(U\)</span> is obtained from <span class="math">\(A\)</span> by a finite sequence of elementary row operations, that is, <span class="math">\(A \sim U\)</span> by <a href="Chapter02.html#systemlinearequations.def.rowequivalent">Definition 2.12</a>.
+Apply the forward phase to <span class="math">\(A\)</span>. Since the counter <span class="math">\(k\)</span> increases by <span class="math">\(1\)</span> on each pass, and step (1) stops the process once <span class="math">\(k > m\)</span>, the process stops after at most <span class="math">\(m\)</span> passes. Let <span class="math">\(U\)</span> be the matrix obtained when it stops. Every step that changes the matrix is an elementary row operation, so <span class="math">\(U\)</span> is obtained from <span class="math">\(A\)</span> by a finite sequence of elementary row operations, that is, <span class="math">\(A \sim U\)</span> by <a href="Chapter02.html#systemlinearequations.def.rowequivalent">Definition 2.12</a>.
 </p><p>
 Consider a pass <span class="math">\(k\)</span> in which the process does not stop at step (1), and let <span class="math">\(j_k\)</span> denote the column chosen in step (2). By the choice of <span class="math">\(j_k\)</span>, every entry of rows <span class="math">\(k,\ldots,m\)</span> in columns <span class="math">\(1,\ldots,j_k-1\)</span> is zero. 
 </p><p>
@@ -1677,7 +1677,7 @@ Steps (3) and (4) change only rows <span class="math">\(k,\ldots,m\)</span>, and
 </p><p>
 After step (3), the entry in row <span class="math">\(k\)</span> and column <span class="math">\(j_k\)</span> is nonzero, and step (4) does not change row <span class="math">\(k\)</span>. Hence row <span class="math">\(k\)</span> has its pivot in column <span class="math">\(j_k\)</span>. 
 </p><p>
-Step (4) also makes every entry of column <span class="math">\(j_k\)</span> below row <span class="math">\(k\)</span> zero. Thus, at the end of this pass, every entry of rows <span class="math">\(k+1,\ldots,m\)</span> in columns <span class="math">\(1,\ldots,j_k\)</span> is zero. Consequently, if a column <span class="math">\(j_{k+1}\)</span> is chosen on the next pass, then <span class="math">\(j_{k+1}>j_k\)</span>. Moreover, the later passes change only rows <span class="math">\(k+1,\ldots,m\)</span>, so row <span class="math">\(k\)</span>, and with it its pivot, is never changed again.
+Step (4) also makes every entry of column <span class="math">\(j_k\)</span> below row <span class="math">\(k\)</span> zero. Thus, at the end of this pass, every entry of rows <span class="math">\(k+1,\ldots,m\)</span> in columns <span class="math">\(1,\ldots,j_k\)</span> is zero. Consequently, if a column <span class="math">\(j_{k+1}\)</span> is chosen on the next pass, then <span class="math">\(j_{k+1} > j_k\)</span>. Moreover, the later passes change only rows <span class="math">\(k+1,\ldots,m\)</span>, so row <span class="math">\(k\)</span>, and with it its pivot, is never changed again.
 </p><p>
 For a <span class="math">\(k\)</span>, suppose that the process stops at step (1). Then rows <span class="math">\(1,\ldots,k-1\)</span> of <span class="math">\(U\)</span> are nonzero rows with pivots in columns 
 <div class="math">\[j_1 < j_2 < \cdots < j_{k-1},\]</div> 
@@ -2038,20 +2038,20 @@ The following theorem justifies the names given to the variables in the above de
 Consider a consistent linear system in <span class="math">\(n\)</span> unknowns, and let <span class="math">\(r\)</span> be the number of its pivot variables, as in <a href="Chapter02.html#systemlinearequations.def.freevariables">Definition 2.15</a>. For every assignment of
 real values to the <span class="math">\(n-r\)</span> free variables there is exactly one solution of the
 system having these values. Consequently the system has
-exactly one solution if <span class="math">\(r=n\)</span>, and infinitely many if <span class="math">\(r<n\)</span>.
+exactly one solution if <span class="math">\(r=n\)</span>, and infinitely many if <span class="math">\(r < n\)</span>.
 
 </div>
 <div class="proofs">
 <div class="heading-container"><b class="heading">Proof:</b></div>
 
-Let <span class="math">\([\,U \mid \boldsymbol{c}\,]\)</span>, <span class="math">\(m\)</span> and <span class="math">\(j_1<\cdots<j_r\)</span> be as in <a href="Chapter02.html#systemlinearequations.def.freevariables">Definition 2.15</a>. By <a href="Chapter02.html#systemlinearequations.thm.samesolutions">Theorem 2.6</a>, it is enough to consider the system of <span class="math">\([\,U \mid \boldsymbol{c}\,]\)</span>. This system has <span class="math">\(m\)</span> equations, one for each row. The <span class="math">\(m-r\)</span> equations corresponding to the zero rows are of the form <span class="math">\(0=0\)</span> and may be discarded. What remains are the <span class="math">\(r\)</span> equations corresponding to the nonzero rows.
+Let <span class="math">\([\,U \mid \boldsymbol{c}\,]\)</span>, <span class="math">\(m\)</span> and <span class="math">\(j_1 < \cdots < j_r\)</span> be as in <a href="Chapter02.html#systemlinearequations.def.freevariables">Definition 2.15</a>. By <a href="Chapter02.html#systemlinearequations.thm.samesolutions">Theorem 2.6</a>, it is enough to consider the system of <span class="math">\([\,U \mid \boldsymbol{c}\,]\)</span>. This system has <span class="math">\(m\)</span> equations, one for each row. The <span class="math">\(m-r\)</span> equations corresponding to the zero rows are of the form <span class="math">\(0=0\)</span> and may be discarded. What remains are the <span class="math">\(r\)</span> equations corresponding to the nonzero rows.
 </p><p>
-Assign arbitrary real values to the free variables, and apply back substitution. As in the proof of <a href="Chapter02.html#systemlinearequations.thm.consistencyref">Theorem 2.8</a>, the back substitution determines each pivot variable <span class="math">\(x_{j_i}\)</span> uniquely from the <span class="math">\(i\)</span>th equation. This is because <span class="math">\(u_{ij_i} \neq 0\)</span>, and every other unknown having a nonzero coefficient in that equation is either a free variable or a pivot variable <span class="math">\(x_{j_k}\)</span> with <span class="math">\(k>i\)</span>, so it has already been assigned a value. Hence back substitution produces a solution taking the prescribed values at the free variables.
+Assign arbitrary real values to the free variables, and apply back substitution. As in the proof of <a href="Chapter02.html#systemlinearequations.thm.consistencyref">Theorem 2.8</a>, the back substitution determines each pivot variable <span class="math">\(x_{j_i}\)</span> uniquely from the <span class="math">\(i\)</span>th equation. This is because <span class="math">\(u_{ij_i} \neq 0\)</span>, and every other unknown having a nonzero coefficient in that equation is either a free variable or a pivot variable <span class="math">\(x_{j_k}\)</span> with <span class="math">\(k > i\)</span>, so it has already been assigned a value. Hence back substitution produces a solution taking the prescribed values at the free variables.
 </p><p>
 Conversely, any solution in which the free variables take the assigned values satisfies the same equations, so its pivot variables are determined by the same steps, and it coincides with this solution. This proves the first statement.
 </p><p>
 If <span class="math">\(r=n\)</span>, there are no free variables, and hence the system has exactly one solution. 
-If <span class="math">\(r<n\)</span>, there is at least one free variable. For each <span class="math">\(t \in \mathbb{R}\)</span>, assigning the value <span class="math">\(t\)</span> to this free variable and the value <span class="math">\(0\)</span> to the other free variables gives a solution. Distinct values of <span class="math">\(t\)</span> give distinct solutions, since these solutions differ in that free variable. Hence the system has infinitely many solutions.
+If <span class="math">\(r < n\)</span>, there is at least one free variable. For each <span class="math">\(t \in \mathbb{R}\)</span>, assigning the value <span class="math">\(t\)</span> to this free variable and the value <span class="math">\(0\)</span> to the other free variables gives a solution. Distinct values of <span class="math">\(t\)</span> give distinct solutions, since these solutions differ in that free variable. Hence the system has infinitely many solutions.
 
 </div><p>
 If the free variables are kept as parameters, the solution obtained in
@@ -2113,7 +2113,7 @@ A homogeneous system is consistent, since <span class="math">\(\boldsymbol{x}=\b
 <div class="heading-container"><b class="heading">Theorem 2.10 (More unknowns than equations):</b></div>
 
 
-A homogeneous system of <span class="math">\(m\)</span> linear equations in <span class="math">\(n\)</span> unknowns with <span class="math">\(n>m\)</span> has a
+A homogeneous system of <span class="math">\(m\)</span> linear equations in <span class="math">\(n\)</span> unknowns with <span class="math">\(n > m\)</span> has a
 nontrivial solution. In fact it has infinitely many solutions.
 
 </div>
@@ -2123,21 +2123,21 @@ nontrivial solution. In fact it has infinitely many solutions.
 Let <span class="math">\([\,U \mid \boldsymbol{0}\,]\)</span> be a row echelon form of the augmented matrix, with
 <span class="math">\(r\)</span> nonzero rows. Since the system is consistent, the last column of <span class="math">\([\,U \mid \boldsymbol{0}\,]\)</span> is not a pivot column, by <a href="Chapter02.html#systemlinearequations.thm.consistencyref">Theorem 2.8</a>, so all <span class="math">\(r\)</span> pivots lie in the first <span class="math">\(n\)</span> columns.
 </p><p>
-By <a href="Chapter02.html#systemlinearequations.prob.pivotcount">Problem 2.5</a>, <span class="math">\(r \leq m\)</span>. Since <span class="math">\(m<n\)</span> we get
-<span class="math">\(r<n\)</span>, so the number <span class="math">\(n-r\)</span> of free variables is at least one.
+By <a href="Chapter02.html#systemlinearequations.prob.pivotcount">Problem 2.5</a>, <span class="math">\(r \leq m\)</span>. Since <span class="math">\(m < n\)</span> we get
+<span class="math">\(r < n\)</span>, so the number <span class="math">\(n-r\)</span> of free variables is at least one.
 </p><p>
 By <a href="Chapter02.html#systemlinearequations.thm.generalsolution">Theorem 2.9</a> the system has infinitely many
 solutions. Since only one of them is <span class="math">\(\boldsymbol{0}\)</span>, the system has a nontrivial solution.
 
 </div><p>
-The hypothesis <span class="math">\(n>m\)</span> in <a href="Chapter02.html#systemlinearequations.thm.moreunknowns">Theorem 2.10</a> cannot be dropped. For instance, the homogeneous system consisting of the single equation <span class="math">\(x_1=0\)</span> in one unknown has only the trivial solution. Also, the theorem does not hold for non-homogeneous systems. For instance, the system 
+The hypothesis <span class="math">\(n > m\)</span> in <a href="Chapter02.html#systemlinearequations.thm.moreunknowns">Theorem 2.10</a> cannot be dropped. For instance, the homogeneous system consisting of the single equation <span class="math">\(x_1=0\)</span> in one unknown has only the trivial solution. Also, the theorem does not hold for non-homogeneous systems. For instance, the system 
 <div class="math">\[x_1+x_2+x_3=0,\, x_1+x_2+x_3=1\]</div> 
 of two equations in three unknowns has no solution. However, the following weaker statement holds.
 </p><div class="corollary" id="systemlinearequations.cor.morethanequations">
 <div class="heading-container"><b class="heading">Corollary 2.2:</b></div>
 
 
-A system of <span class="math">\(m\)</span> linear equations in <span class="math">\(n\)</span> unknowns with <span class="math">\(n>m\)</span> has either no solution or infinitely many solutions.
+A system of <span class="math">\(m\)</span> linear equations in <span class="math">\(n\)</span> unknowns with <span class="math">\(n > m\)</span> has either no solution or infinitely many solutions.
 
 </div>
 <div class="proofs">
@@ -2624,7 +2624,7 @@ Let <span class="math">\(R\)</span> be a square matrix of order <span class="mat
 
 Suppose <span class="math">\(R\)</span> has no zero row. 
 </p><p>
-By <a href="Chapter02.html#systemlinearequations.prob.squareref">Problem 2.6</a>, <span class="math">\(R\)</span> is upper triangular and every diagonal entry of <span class="math">\(R\)</span> is nonzero. Thus, in row <span class="math">\(i\)</span>, the entries <span class="math">\(r_{ij}\)</span> with <span class="math">\(j<i\)</span> are zero and <span class="math">\(r_{ii} \neq 0\)</span>, so the pivot of row <span class="math">\(i\)</span> is the entry <span class="math">\(r_{ii}\)</span>. 
+By <a href="Chapter02.html#systemlinearequations.prob.squareref">Problem 2.6</a>, <span class="math">\(R\)</span> is upper triangular and every diagonal entry of <span class="math">\(R\)</span> is nonzero. Thus, in row <span class="math">\(i\)</span>, the entries <span class="math">\(r_{ij}\)</span> with <span class="math">\(j < i\)</span> are zero and <span class="math">\(r_{ii} \neq 0\)</span>, so the pivot of row <span class="math">\(i\)</span> is the entry <span class="math">\(r_{ii}\)</span>. 
 </p><p>
 Since <span class="math">\(R\)</span> is in reduced row echelon form, conditions (2) and (3) of <a href="Chapter02.html#systemlinearequations.def.rref">Definition 2.14</a> say that each pivot equals <span class="math">\(1\)</span> and is the only nonzero entry of its column. For each <span class="math">\(j=1,\ldots,n\)</span>, the entry <span class="math">\(r_{jj}\)</span> is the pivot of row <span class="math">\(j\)</span>, and it lies in column <span class="math">\(j\)</span>. Hence <span class="math">\(r_{jj}=1\)</span>, and <span class="math">\(r_{ij}=0\)</span> for every <span class="math">\(i \neq j\)</span>. Thus <span class="math">\(R=I_n\)</span>.
 
@@ -2834,7 +2834,7 @@ finally (2) <span class="math">\(\Leftrightarrow\)</span> (7). Since (1) to (5) 
 (1) <span class="math">\(\Rightarrow\)</span> (2). This is the last statement of
 <a href="Chapter02.html#systemlinearequations.thm.solvebyinverse">Theorem 2.13</a>.
 </p><p>
-(2) <span class="math">\(\Rightarrow\)</span> (3). Let <span class="math">\(U\)</span> be any row echelon form of <span class="math">\(A\)</span>, and let <span class="math">\(r\)</span> be the number of its nonzero rows. By <a href="Chapter02.html#systemlinearequations.prob.pivotcount">Problem 2.5</a>, <span class="math">\(r \leq n\)</span>. Suppose <span class="math">\(r<n\)</span>. The system <span class="math">\(U\boldsymbol{x}=\boldsymbol{0}\)</span> has the same solutions as <span class="math">\(A\boldsymbol{x}=\boldsymbol{0}\)</span>, by <a href="Chapter02.html#systemlinearequations.thm.samesolutions">Theorem 2.6</a>. It is consistent and has <span class="math">\(n-r \geq 1\)</span> free variables, so by <a href="Chapter02.html#systemlinearequations.thm.generalsolution">Theorem 2.9</a> it has infinitely many solutions. This contradicts (2). Hence <span class="math">\(r=n\)</span>.
+(2) <span class="math">\(\Rightarrow\)</span> (3). Let <span class="math">\(U\)</span> be any row echelon form of <span class="math">\(A\)</span>, and let <span class="math">\(r\)</span> be the number of its nonzero rows. By <a href="Chapter02.html#systemlinearequations.prob.pivotcount">Problem 2.5</a>, <span class="math">\(r \leq n\)</span>. Suppose <span class="math">\(r < n\)</span>. The system <span class="math">\(U\boldsymbol{x}=\boldsymbol{0}\)</span> has the same solutions as <span class="math">\(A\boldsymbol{x}=\boldsymbol{0}\)</span>, by <a href="Chapter02.html#systemlinearequations.thm.samesolutions">Theorem 2.6</a>. It is consistent and has <span class="math">\(n-r \geq 1\)</span> free variables, so by <a href="Chapter02.html#systemlinearequations.thm.generalsolution">Theorem 2.9</a> it has infinitely many solutions. This contradicts (2). Hence <span class="math">\(r=n\)</span>.
 </p><p>
 (3) <span class="math">\(\Rightarrow\)</span> (4). By
 <a href="Chapter02.html#systemlinearequations.thm.rrefexists">Theorem 2.17</a> let <span class="math">\(R = \operatorname{rref}(A)\)</span>. It is in
